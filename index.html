@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' text-anchor='middle' fill='%23e0aa6e'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ankit Kaushik Sharma — Developer, Web &amp; Games">
+<meta property="og:description" content="Browser games, voice AI and robotics — built, broken, rebuilt, shipped live. Lucknow, India.">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ankit Kaushik Sharma — Developer, Web &amp; Games</title>
+<meta name="claude:search" content="Dark single-page developer portfolio with a particle-portrait hero, scroll-driven animation and a 3D page-turning book of selected works. Browser games, a voice AI app, a web app and an Arduino radar project. Also known as a creative developer portfolio.">
+<meta name="description" content="Ankit Kaushik Sharma — Developer based in Lucknow. Web, browser games and robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cover-portfolio-v18.jpg" fetchpriority="high">
+<style>
+  :root{
+    --bg:#09090b;
+    --bg-2:#111113;
+    --ink:#fafafa;
+    --dim:#a1a1aa;
+    --faint:rgba(161,161,170,.78);
+    --line:#27272a;
+    --accent:#d18a3e;
+    --accent-ink:#e0aa6e;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --pad:clamp(1.25rem,5vw,4.5rem);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-width:thin;scrollbar-color:#27272a var(--bg)}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#27272a;border-radius:3px}
+  ::selection{background:var(--accent);color:var(--ink)}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Manrope',system-ui,sans-serif;
+    overflow-x:clip;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+
+  /* film grain — quiet, monochrome */
+  .grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.032;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* scroll progress — one thin line */
+  #progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:160;background:var(--accent);
+    transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+  /* cursor — small difference dot + ring, nothing else */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;
+    display:none;mix-blend-mode:difference}
+  .cursor-dot{width:6px;height:6px;background:#fff}
+  .cursor-ring{width:32px;height:32px;border:1px solid rgba(255,255,255,.8)}
+  @media (hover:hover) and (pointer:fine){
+    body,a,button{cursor:none}
+    .cursor-dot,.cursor-ring{display:block}
+  }
+
+  /* ---------- preloader ---------- */
+  #preloader{position:fixed;inset:0;z-index:300;background:#09090b;color:var(--ink);
+    display:flex;align-items:flex-end;justify-content:space-between;
+    padding:2rem var(--pad);will-change:transform}
+  #preloader .pre-name{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  #preloader .pre-name b{display:block;color:var(--ink);font-weight:600;margin-bottom:.5rem;letter-spacing:.24em}
+  .pre-count{font-size:clamp(3.5rem,9vw,7rem);font-weight:300;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .pre-count small{font-size:.22em;color:var(--dim);letter-spacing:.08em}
+  .pre-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:rgba(250,250,250,.08)}
+  .pre-bar i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+
+
+  /* ---------- particle canvas (hero only) ---------- */
+  #bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transform-origin:50% 42%;will-change:opacity,transform,filter}
+  main{position:relative;z-index:1}
+  section{position:relative}
+  .statement,.about,.interlude,.works,.journey,.contact{background:var(--bg)}
+
+  .label{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--dim);display:flex;align-items:center;gap:1rem}
+  .label::before{content:"";width:2.4rem;height:1px;background:var(--faint)}
+  .label .idx{color:var(--faint)}
+
+  /* per-letter mask reveal */
+  .char-wrap{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0;margin:-.14em 0}
+  .char{display:inline-block;will-change:transform}
+  .serif{font-family:'Newsreader',serif;font-style:italic;font-weight:500;letter-spacing:0}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden;background:var(--bg)}
+  .hero-mid{position:relative;z-index:1;width:100%;min-width:0;display:grid;transform:translate3d(var(--hx,0px),var(--hy,0px),0);transition:transform .9s var(--ease);will-change:transform;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:.6rem 2rem}
+  .hero-name{overflow-wrap:break-word;font-size:clamp(1.05rem,2.1vw,2rem);font-weight:600;line-height:1.12;letter-spacing:-.015em;min-width:0}
+  .hero-role{overflow-wrap:break-word;font-size:clamp(1.05rem,2.1vw,2rem);font-weight:300;line-height:1.12;letter-spacing:-.015em;text-align:right;color:var(--dim);min-width:0}
+  .hero-meta{position:absolute;left:0;right:0;bottom:calc(1.05rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-wrap:wrap;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
+    font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);z-index:1}
+  .snd-hint{color:#c07a35;transition:opacity .6s;animation:sndp 2.4s ease-in-out infinite}
+  .snd-hint.gone{opacity:0;animation:none;pointer-events:none}
+  @keyframes sndp{50%{opacity:.35}}
+  .hero-meta .scroll-hint{display:flex;align-items:flex-end;gap:.7rem;line-height:1}
+  .hero-meta .scroll-hint::after{content:"";width:1px;height:1.7rem;background:linear-gradient(var(--faint),transparent)}
+
+  /* ---------- statement ---------- */
+  .statement{padding:22vh var(--pad) 18vh}
+  .statement h2{font-size:clamp(2.1rem,5.2vw,4.6rem);font-weight:500;line-height:1.16;letter-spacing:-.02em;max-width:21ch;margin-top:2.4rem}
+  .statement h2 .w{display:inline-block}
+  .statement h2 .hl{font-family:'Newsreader',serif;font-style:italic;font-weight:500}
+  .statement-sub{margin-top:2.6rem;font-size:clamp(1.02rem,1.7vw,1.3rem);line-height:1.65;color:var(--dim);max-width:44ch;font-weight:400}
+  .statement-sub .serif{color:var(--ink)}
+
+  /* ---------- about ---------- */
+  .about{padding:14vh var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:3rem 5vw}
+  .about-body p{font-size:clamp(1.12rem,1.9vw,1.5rem);line-height:1.6;color:rgba(250,250,250,.86);max-width:36em;font-weight:400}
+  .about-body p + p{margin-top:1.4em}
+  .about-body p b{font-weight:600;color:var(--ink)}
+  .skills{margin-top:5rem}
+  .skill{display:flex;align-items:baseline;gap:1.6rem;padding:1.35rem .2rem;border-top:1px solid var(--line)}
+  .skill:last-child{border-bottom:1px solid var(--line)}
+  .skill .s-idx{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.18em;color:var(--faint);flex:none;width:2rem}
+  .skill .s-name{font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.015em;transition:transform .5s var(--ease)}
+  .skill:hover .s-name{transform:translateX(10px)}
+  .skill .s-note{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:right}
+
+  /* stats — quiet row, generous air */
+  .stats{margin-top:5.5rem;padding-top:2.8rem;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(2,minmax(0,13rem));gap:2rem 3rem}
+  .stat .num{font-size:clamp(2rem,3.6vw,3rem);font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat .num .of{font-size:.42em;color:var(--dim);letter-spacing:0;font-weight:400}
+  .stat .cap{margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:1.7}
+
+  /* ---------- interlude ---------- */
+  .interlude{min-height:128svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh 6vw}
+  #butterflyCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  .interlude p{position:relative;z-index:1;font-size:clamp(2.2rem,5.6vw,4.6rem);font-weight:300;line-height:1.22;letter-spacing:-.02em;max-width:20ch}
+  .interlude .bf-char{display:inline-block;will-change:transform,opacity,filter}
+  .interlude p .serif{font-weight:500}
+
+  /* ---------- marquee — small, quiet, minimal ---------- */
+  .marquee{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:.95rem 0;position:relative;z-index:1}
+  .marquee-track{display:flex;align-items:center;width:max-content;will-change:transform}
+  .marquee-track span{font-family:'JetBrains Mono',monospace;font-weight:500;
+    font-size:.72rem;line-height:1;letter-spacing:.34em;text-transform:uppercase;
+    white-space:nowrap;padding-right:3.2em;color:var(--dim)}
+  .marquee-track span.mq-outline{color:rgba(161,161,170,.55)}
+  .marquee-track span.mq-serif{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;
+    text-transform:none;letter-spacing:.02em;font-size:1.02rem;color:#c9a06a}
+  .marquee-track span i{font-style:normal;color:#c07a35;font-size:.55em;
+    vertical-align:.35em;padding:0 1.6em 0 2.4em}
+
+  /* ---------- works: a real curling-page 3D book ---------- */
+  .works{padding:3.5vh 0 3vh;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .works-head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.2vh;min-width:0}
+  .works-head h2{font-size:clamp(2.4rem,5.5vw,4.6rem);font-weight:600;letter-spacing:-.035em;line-height:.98;margin-top:1rem}
+  .works-head h2 .serif{font-weight:500}
+  .works-count{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.22em;color:var(--dim);
+    text-transform:uppercase;text-align:right;line-height:2}
+  .book-stage{position:relative;padding:1vh var(--pad) 0;display:flex;flex-direction:column;align-items:center;min-width:0}
+  .book-glow{position:absolute;left:50%;top:46%;width:min(920px,92vw);height:62%;transform:translate(calc(-50% + var(--glow-x,0px)),calc(-50% + var(--glow-y,0px)));transition:transform .8s var(--ease);
+    background:radial-gradient(ellipse at center,rgba(150,110,70,.20),rgba(150,110,70,.07) 45%,transparent 68%);pointer-events:none}
+  #book{position:relative;width:min(1080px,100%);height:clamp(560px,80svh,760px);margin:0 auto}
+  #book .page{background:linear-gradient(105deg,#fbf6ea 0%,#f6edd9 55%,#ecdcc0 100%);color:#20140d;
+    overflow:hidden;border:1px solid #cdbb96;box-shadow:inset 0 0 60px rgba(147,81,31,.08)}
+  #book .page-inner{height:100%;display:flex;flex-direction:column;padding:clamp(1.3rem,2.6vw,2.3rem);position:relative;perspective:900px}
+  /* spine shading — left pages darken toward the right edge, right pages toward the left */
+  #book .page.page-left .page-inner::after,#book .page.page-right .page-inner::after{
+    content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;z-index:2}
+  #book .page.page-left .page-inner::after{right:0;width:72px;background:linear-gradient(to right,transparent,rgba(255,252,242,.35) 55%,rgba(43,26,14,.42))}
+  #book .page.page-right .page-inner::after{left:0;width:72px;background:linear-gradient(to left,transparent,rgba(255,252,242,.35) 55%,rgba(43,26,14,.42))}
+  #book .page.page-left .page-inner::before,#book .page.page-right .page-inner::before{
+    content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(147,81,31,.14);z-index:2}
+  #book .page.page-left .page-inner::before{right:44px}
+  #book .page.page-right .page-inner::before{left:44px}
+  .pg-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:#7a6552}
+  .pg-top .pg-idx{color:#93511f;font-weight:600}
+  .pg-photo{margin-top:1.3rem;border-radius:6px;overflow:hidden;background:#09090b;flex:none;transition:transform .55s var(--ease),box-shadow .55s var(--ease);will-change:transform}
+  .pg-photo:hover{box-shadow:0 18px 38px rgba(43,26,14,.28)}
+  .pg-photo img{width:100%;aspect-ratio:16/8.6;object-fit:cover;transition:transform .8s var(--ease)}
+  .pg-photo:hover img{transform:scale(1.045)}
+  .pg-title{margin-top:1.5rem;font-size:clamp(1.65rem,3vw,2.45rem);font-weight:600;letter-spacing:-.025em;line-height:1.06}
+  .pg-desc{margin-top:.85rem;color:#54402f;font-size:clamp(.92rem,1.25vw,1.02rem);line-height:1.62}
+  .pg-foot{margin-top:auto}
+  .pg-num{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.3em;color:#97826a}
+  .page-left .pg-num{text-align:left}.page-right .pg-num{text-align:right}
+  .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.15rem}
+  .tags span{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;
+    color:#63503c;border:1px solid #bfa075;background:rgba(255,252,244,.55);padding:.38rem .68rem;border-radius:99px}
+  /* only the live link below the photo is clickable — the photo itself is not */
+  .live-link{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding-top:1rem;border-top:1px solid #c9b48d;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    color:#2f7d4f;text-decoration:none;font-weight:600}
+  .live-link .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f7d4f;margin-right:.7rem;vertical-align:1px}
+  .live-link .arrow{display:inline-block;transition:transform .45s var(--ease)}
+  .live-link a:hover .arrow{transform:translate(4px,-4px)}
+  .live-link .live-url{letter-spacing:.04em;text-transform:none;color:#0e6b7a;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;
+    text-underline-offset:4px;text-decoration-color:rgba(14,107,122,.55);background:rgba(14,107,122,.10);padding:.32rem .6rem;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+  .live-link a.live-url:hover{color:#084c57;text-decoration-color:#084c57;background:rgba(14,107,122,.18)}
+  .live-link.built-only .dot{background:#97826a}
+  .live-link.built-only .live-url{color:#7a6552;text-decoration:none;background:none;font-weight:600}
+  .live-link.built-only{color:#7a6552}
+  /* hard cover + closing page */
+  #book .page.cover{color:#f6efdd;border-color:#5a3418;background:
+    repeating-linear-gradient(37deg,rgba(255,220,180,.03) 0 2px,transparent 2px 5px),
+    repeating-linear-gradient(-53deg,rgba(0,0,0,.18) 0 2px,transparent 2px 6px),
+    radial-gradient(ellipse 60% 34% at 78% 12%,rgba(184,115,51,.5),transparent 70%),
+    radial-gradient(ellipse 55% 40% at 12% 88%,rgba(160,90,40,.42),transparent 70%),
+    linear-gradient(150deg,#4a2a15 0%,#2e1a0c 55%,#1a0e05 100%)}
+  .cover-kicker{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,239,221,.72)}
+  .cover-foot{display:flex;justify-content:space-between;gap:1rem;font-family:'JetBrains Mono',monospace;
+    font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,239,221,.6);flex-wrap:wrap}
+  .closing-inner{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;
+    padding:clamp(1.6rem,3vw,2.6rem);position:relative}
+  .closing-inner::after{content:"";position:absolute;inset:14px;border:2px dashed rgba(217,179,128,.5);pointer-events:none}
+  .closing-inner h3{font-size:clamp(2rem,4vw,3.2rem);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+  .closing-inner p{margin:1.2rem auto 0;color:rgba(246,239,221,.78);overflow-wrap:break-word;line-height:1.65;max-width:32ch}
+  .closing-inner a{color:#f6efdd;text-decoration:none;border-bottom:1px solid rgba(246,239,221,.5);padding-bottom:.12em;overflow-wrap:anywhere}
+  .closing-inner a:hover{border-color:#e0aa6e}
+  /* book controls */
+  .book-controls{margin-top:1.1rem;display:flex;align-items:center;gap:1.6rem}
+  .book-btn{appearance:none;background:transparent;border:1px solid var(--line);color:var(--ink);
+    font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+    padding:.85rem 1.5rem;border-radius:99px;transition:border-color .3s,background .3s,opacity .3s}
+  .book-btn:hover{border-color:var(--faint);background:rgba(250,250,250,.04)}
+  .book-btn:disabled{opacity:.32}
+  .book-ind{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);min-width:11em;text-align:center}
+
+  /* ---- real curling-page 3D book (subdivided sheets, bend/curl in JS) ---- */
+  #bookStage3d{display:none;position:relative;width:100%;overflow:visible;touch-action:pan-y;outline:none;perspective:1900px;perspective-origin:50% 42%}
+  body.book-on #bookStage3d{display:block}
+  body.book-on #book{display:none}
+  body:not(.book-on) .book-controls{display:none}
+  .book3d{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+  /* hardcover boards: neutral cloth, only a 3-4px lip beyond the cream
+     page block, corners softly rounded like a real bound book */
+  .book-board{position:absolute;top:-4px;height:calc(100% + 24px);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.75 0 0 0 0 0.72 0 0 0 0 0.66 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(158deg,#403c37 0%,#2c2925 52%,#1b1916 100%);
+    background-blend-mode:overlay,normal;
+    border:1px solid #514b43;border-radius:4px 9px 9px 4px;
+    box-shadow:0 34px 64px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,250,240,.16),inset 0 -12px 24px rgba(0,0,0,.5)}
+  .book-board.left{right:50%;margin-right:-2px;border-radius:9px 4px 4px 9px}
+  .book-board.right{left:50%;margin-left:-2px}
+  /* cream page block, inset from the board so the lip reads */
+  .book-stack{position:absolute;top:3px;height:calc(100% - 6px);background:
+    linear-gradient(100deg,#f3ead2,#e9dcbc 70%,#ddcb9f);opacity:.96;
+    box-shadow:inset 0 0 0 1px rgba(146,110,72,.25)}
+  /* stacked paper thickness: fine irregular cream/kraft lines on the
+     fore-edge (right) and bottom edge, smooth — no zigzag comb */
+  .book-foreedge{position:absolute;top:7px;height:calc(100% - 10px);width:26px;pointer-events:none;border-radius:0 2px 2px 0;
+    background:
+      repeating-linear-gradient(to bottom,rgba(122,90,52,.16) 0 1px,rgba(255,246,222,.05) 1px 2px,transparent 2px 3px),
+      linear-gradient(to right,#a8845a 0%,#d9bd8a 18%,#ecd7a8 42%,#d3b47e 72%,#9c7a4e 100%);
+    box-shadow:inset 2px 0 3px rgba(74,48,24,.45),inset -2px 0 3px rgba(52,34,16,.5),3px 5px 10px rgba(0,0,0,.45)}
+  .book-foreedge.flip{border-radius:2px 0 0 2px;transform:scaleX(-1)}
+  .book-bedge{position:absolute;height:18px;pointer-events:none;border-radius:0 0 2px 2px;
+    background:
+      repeating-linear-gradient(to right,rgba(122,90,52,.15) 0 1px,rgba(255,246,222,.05) 1px 2px,transparent 2px 3px),
+      linear-gradient(to bottom,#b28c5c 0%,#e2c892 34%,#cda972 72%,#8f6d42 100%);
+    box-shadow:inset 0 2px 3px rgba(74,48,24,.4),inset 0 -2px 3px rgba(52,34,16,.5),0 5px 10px rgba(0,0,0,.45)}
+  .book-stack.left{right:50%;border-radius:8px 2px 2px 8px}
+  .book-stack.right{left:50%;border-radius:2px 8px 8px 2px}
+  .book-ribbon{position:absolute;left:calc(50% + 7px);top:calc(100% - 26px);width:15px;height:78px;pointer-events:none;
+    background:linear-gradient(90deg,#6e1414,#b3261e 45%,#8a1915);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);
+    opacity:0;transition:opacity .5s;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
+  /* spine hinge: dark fold with a paper-bend highlight either side */
+  .book-spine{position:absolute;left:50%;top:0;width:34px;height:100%;opacity:0;transform:translateX(-50%) translateZ(2px);pointer-events:none;
+    background:linear-gradient(to right,transparent 0,rgba(255,250,238,.10) 30%,rgba(20,12,6,.42) 50%,rgba(255,250,238,.08) 70%,transparent 100%)}
+  /* curl cast shadow on the exposed next page while a sheet turns */
+  .curl-shadow{position:absolute;top:0;height:100%;pointer-events:none;opacity:0;z-index:4}
+  .curl-shadow.right{left:50%;background:linear-gradient(to right,rgba(43,26,14,.5),rgba(43,26,14,.18) 45%,transparent)}
+  .curl-shadow.left{right:50%;background:linear-gradient(to left,rgba(43,26,14,.5),rgba(43,26,14,.18) 45%,transparent)}
+  .sheet{position:absolute;left:50%;top:0;transform-style:preserve-3d;pointer-events:none}
+  .strip{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+  .strip .face{position:absolute;inset:0;background-repeat:no-repeat;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .strip-photo{position:absolute;object-fit:cover;object-position:50% 50%;pointer-events:none;max-width:none}
+  /* hinge groove + edge falloff over the exact cover print, sliced with it */
+  .strip-shade{position:absolute;top:0;height:100%;pointer-events:none;background:
+    linear-gradient(to top,rgba(0,0,0,.20),transparent 4%),
+    linear-gradient(to right,rgba(18,14,10,.52) 0,rgba(18,14,10,.30) 1.2%,rgba(255,255,250,.13) 2.6%,rgba(30,22,16,.08) 4.2%,rgba(16,11,7,.42) 5.6%,rgba(16,11,7,.26) 6.6%,rgba(255,252,244,.18) 8.2%,rgba(255,252,244,0) 13%,rgba(0,0,0,0) 96.5%,rgba(0,0,0,.20) 100%)}
+  .book-track{position:relative}
+  .works.book-pinned{position:sticky;top:0}
+  .contact::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+    background:radial-gradient(300px circle at var(--cx,-999px) var(--cy,-999px),#d18a3e 0,#d18a3e 35%,#fff 100%)}
+  .strip .face.back{transform:rotateY(180deg)}
+  #fireCanvas{position:absolute;left:-45%;top:-62%;width:190%;height:224%;pointer-events:none;z-index:6}
+  #burnCanvas{position:absolute;left:-28%;top:-34%;width:156%;height:168%;pointer-events:none;z-index:5}
+  #bookOverlays{position:absolute;inset:0;pointer-events:none;z-index:7}
+  .ov-link{position:absolute;display:none;pointer-events:auto;border-radius:6px}
+  .ov-link:focus-visible{outline:2px solid #e0aa6e;outline-offset:2px}
+  /* table shadow: soft dark radial pool the book rests in */
+  .book-shadow{position:absolute;left:50%;bottom:-14px;width:min(980px,96%);height:96px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.9) 0%,rgba(0,0,0,.62) 38%,rgba(30,20,12,.28) 58%,transparent 72%);filter:blur(9px);pointer-events:none}
+  /* fallback: clean stacked pages if 3D cannot run */
+  body:not(.book-on) #book{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:1.4rem}
+  body:not(.book-on) #book .page{border-radius:14px;min-height:520px}
+  
+  /* ---------- journey: rotating arrow on a curved path, mask reveals ---------- */
+  .journey{padding:16vh var(--pad) 14vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:3rem 5vw;min-width:0}
+  .journey>*,.about>*{min-width:0}
+  .journey .label{flex-wrap:wrap}
+  .j-list{position:relative;padding-left:8.6rem;min-width:0;max-width:100%}
+  .j-path{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .j-path .track{fill:none;stroke:rgba(161,161,170,.2);stroke-width:1.2;stroke-dasharray:2 6;stroke-linecap:round}
+  .j-path .trail{fill:none;stroke:rgba(192,122,53,.22);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+  .j-path .drawn{fill:none;stroke:#d18a3e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(192,122,53,.65))}
+  /* sleek minimal arrowhead riding the line — no disc, no rings */
+  .j-arrow{position:absolute;left:0;top:0;width:34px;height:52px;margin:-26px 0 0 -17px;z-index:3;pointer-events:none;will-change:transform}
+  .j-arrow svg{width:34px;height:52px;display:block;will-change:transform;overflow:visible;
+    filter:drop-shadow(0 0 7px rgba(224,170,110,.55)) drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+  .j-row{position:relative;padding:2.1rem 0;border-top:1px solid var(--line);will-change:clip-path}
+  .j-row:first-of-type{border-top:none;padding-top:.2rem}
+  .j-row{max-width:100%}
+  .j-row::before{content:"";position:absolute;left:var(--jx,-4rem);top:2.75rem;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--faint);transition:background .4s,border-color .4s,box-shadow .4s}
+  .j-row:first-of-type::before{top:.85rem}
+  .j-row.passed::before{background:#c07a35;border-color:#c07a35;box-shadow:0 0 0 6px rgba(192,122,53,.16)}
+  .j-when{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .j-row h3{overflow-wrap:break-word;margin-top:.55rem;font-size:clamp(1.35rem,2.3vw,1.85rem);font-weight:600;letter-spacing:-.015em;transition:transform .5s var(--ease)}
+  .j-row:hover h3{transform:translateX(8px)}
+  .j-row p{margin-top:.55rem;color:var(--dim);line-height:1.65;font-size:clamp(.96rem,1.3vw,1.06rem);max-width:min(54ch,100%);overflow-wrap:break-word}
+
+
+  /* ---------- contact ---------- */
+  .contact{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14vh 6vw}
+  .contact .label{justify-content:center}
+  .contact .label::after{content:"";width:2.4rem;height:1px;background:var(--faint)}
+  .contact h2{font-size:clamp(3.4rem,12vw,11rem);font-weight:600;letter-spacing:-.04em;line-height:.96;margin:3.5vh 0 5vh}
+  .mail-link{position:relative;display:inline-block;font-size:clamp(1.15rem,3.4vw,2.5rem);font-weight:500;letter-spacing:-.01em;
+    color:var(--ink);text-decoration:none;padding-bottom:.22em;will-change:transform}
+  .mail-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--faint)}
+  .mail-link::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:100% 50%;transition:transform .6s var(--ease);z-index:1}
+  .mail-link:hover::before{transform:scaleX(1);transform-origin:0 50%}
+  .contact-alt{margin-top:4.5vh;color:var(--dim);font-size:clamp(.96rem,1.4vw,1.1rem)}
+  .contact-alt a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint);padding-bottom:.1em;transition:border-color .3s}
+  .contact-alt a:hover{border-color:var(--accent)}
+  .socials{margin-top:6.5vh;display:flex;gap:2.6rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+  .socials a{color:var(--dim);text-decoration:none;transition:color .3s;display:inline-block;will-change:transform}
+  .socials a:hover{color:var(--ink)}
+
+  footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--line);
+    padding:1.6rem var(--pad) calc(1.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;justify-content:space-between;gap:1rem;
+    font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- nav ---------- */
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;justify-content:space-between;align-items:center;
+    padding:1.15rem var(--pad);color:#fff;mix-blend-mode:difference;opacity:0;transform:translateY(-8px);
+    transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+  body.ready .topnav{opacity:1;transform:none;pointer-events:auto}
+  .topnav a{color:inherit;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+  .tn-brand{font-family:'Newsreader',serif!important;font-style:italic;font-size:1.25rem!important;letter-spacing:0!important;text-transform:none!important}
+  .tn-links{display:flex;gap:clamp(.9rem,2.4vw,2.2rem)}
+  .tn-links a{position:relative;padding:.3rem 0}
+  .tn-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
+  .tn-links a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+  @media (max-width:520px){.tn-links a[href="#about"]{display:none}}
+  @media (max-width:760px){.tn-links a[href="#journey"]{display:none}.topnav a{font-size:.62rem;letter-spacing:.18em}}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  #clk{font-style:normal}
+  /* cursor spotlight over the hero particles (desktop only) */
+  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(460px circle at var(--mx,50%) var(--my,40%),rgba(224,170,110,.075),transparent 62%)}
+
+  /* ---------- static / reduced-motion fallback ---------- */
+  body.static #bg{display:none}
+
+  @media (max-width:760px){ .grain{display:none} }
+  /* ---------- mobile ---------- */
+  @media (max-width:760px){
+    .about,.journey{grid-template-columns:1fr;gap:2rem}
+    .hero-mid{grid-template-columns:1fr}
+    .hero-role{text-align:left}
+    .hero-meta .hm-mid{display:none}
+    .stats{grid-template-columns:1fr 1fr;gap:2.2rem 1.5rem}
+    .skill{flex-wrap:wrap;gap:.4rem 1.2rem}
+    .skill .s-note{margin-left:3.2rem;text-align:left;width:100%}
+    #book{height:min(640px,86svh)}
+    .book-controls{gap:1rem}
+    .book-ind{min-width:8.5em}
+    .works-head{flex-direction:column;align-items:flex-start}
+    .works-count{text-align:left}
+    .j-list{padding-left:5.8rem}
+    .j-arrow{width:28px;height:44px;margin:-22px 0 0 -14px}
+    .j-arrow svg{width:28px;height:44px}
+    .works-head h2{font-size:2.6rem}
+    .socials{gap:1.7rem;flex-wrap:wrap;justify-content:center}
+    footer{flex-direction:column;gap:.45rem}
+  }
+</style>
+<noscript><style>#preloader{display:none}</style></noscript>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pre-name"><b>Ankit Kaushik Sharma</b>Portfolio — 2026</div>
+  <div class="pre-count"><span id="preNum">0</span><small> %</small></div>
+  <div class="pre-bar"><i id="preBar"></i></div>
+</div>
+
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+<div id="progress"></div>
+<nav class="topnav" aria-label="Primary">
+  <a class="tn-brand" href="#hero" data-scroll>Ankit</a>
+  <div class="tn-links"><a href="#works" data-scroll>Work</a><a href="#about" data-scroll>About</a><a href="#journey" data-scroll>Journey</a><a href="#contact" data-scroll>Contact</a></div>
+</nav>
+<div class="grain"></div>
+
+
+<main>
+  <!-- HERO — the particle human lives here, and only here -->
+  <section class="hero" id="hero">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero-mid">
+      <h1 class="hero-name" data-split>Ankit Kaushik Sharma</h1>
+      <div class="hero-role" data-split>Developer — Web &amp; Games</div>
+    </div>
+    <div class="hero-meta">
+      <span>Lucknow, India<i id="clk"></i></span>
+      <span class="hm-mid">B.Tech CSE (AI) · Class of 2030</span>
+      <span class="snd-hint" id="sndHint">&#9834; tap once for sound</span>
+      <span class="scroll-hint">Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement" id="statement">
+    <div class="label" data-reveal><span class="idx">01</span> The idea</div>
+    <h2 id="statementText">Screens, games, machines — I build things that move and <span class="hl">feel alive.</span></h2>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="label" data-reveal><span class="idx">02</span> About</div>
+    <div>
+      <div class="about-body" id="aboutBody">
+        <p class="bw-p">I'm <b>Ankit Kaushik Sharma</b> from Lucknow — <b>B.Tech CSE (AI)</b> at <b>PW Institute of Innovation</b>, class of 2030. I build where screens meet the real world: <b>frontend, browser games, robotics</b>.</p>
+        <p class="bw-p">Java is my core language. Around it: JavaScript, Three.js, Arduino. Build it, break it, rebuild it better, ship it live.</p>
+      </div>
+      <div class="skills">
+        <div class="skill" data-reveal><span class="s-idx">01</span><span class="s-name">Java</span><span class="s-note">Core language · Mastering</span></div>
+        <div class="skill" data-reveal><span class="s-idx">02</span><span class="s-name">JavaScript &amp; Three.js</span><span class="s-note">Games · 3D · Multiplayer</span></div>
+        <div class="skill" data-reveal><span class="s-idx">03</span><span class="s-name">HTML &amp; CSS</span><span class="s-note">Interfaces with motion</span></div>
+        <div class="skill" data-reveal><span class="s-idx">04</span><span class="s-name">Arduino &amp; ESP</span><span class="s-note">Sensors · Servos · Robots</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <div class="num"><span data-count="4" data-pad="2">04</span></div>
+          <div class="cap">Projects built</div>
+        </div>
+        <div class="stat" data-reveal>
+          <div class="num"><span data-count="3" data-pad="2">03</span></div>
+          <div class="cap">Live on the<br>open web</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERLUDE -->
+  <section class="interlude" id="interlude">
+    <canvas id="butterflyCanvas" aria-hidden="true"></canvas>
+    <p id="butterflyText">Code on the screen.<br><span class="serif">Motion in the real world.</span></p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Build<i>◆</i></span><span class="mq-outline">Ship<i>◆</i></span><span class="mq-serif">Race<i>◆</i></span><span>Robotics<i>◆</i></span><span class="mq-outline">Java<i>◆</i></span><span class="mq-serif">Repeat<i>◆</i></span>
+    </div>
+  </div>
+
+  <!-- WORKS — a real curling-page 3D book: one project per page -->
+  <section class="works" id="works">
+    <div class="works-head">
+      <div>
+        <div class="label" data-reveal><span class="idx">03</span> Selected works</div>
+        <h2 data-split-lines>Built &amp; <span class="serif">Live</span></h2>
+      </div>
+      <div class="works-count" data-reveal>04 projects · scroll to turn</div>
+    </div>
+
+    <div class="book-stage">
+      <div class="book-glow" aria-hidden="true"></div>
+      <div id="bookStage3d" tabindex="0" role="application" aria-label="3D book of selected works. Scroll to turn the pages, or use the previous and next buttons.">
+        <div class="book-shadow" aria-hidden="true"></div>
+        <div class="book3d" id="book3d"></div>
+        <canvas id="burnCanvas" aria-hidden="true"></canvas>
+        <canvas id="fireCanvas" aria-hidden="true"></canvas>
+        <div id="bookOverlays">
+          <a class="ov-link" data-ov="vajra" href="https://vajra-gp.vercel.app" target="_blank" rel="noopener" aria-label="Open VAJRA GP live site"></a>
+          <a class="ov-link" data-ov="dawai" href="https://innovation-scaler.vercel.app" target="_blank" rel="noopener" aria-label="Open Dawai Bolti Hai live site"></a>
+          <a class="ov-link" data-ov="skillswap" href="https://skill-swap-eta-teal.vercel.app" target="_blank" rel="noopener" aria-label="Open SkillSwap live site"></a>
+          <a class="ov-link" data-ov="email" href="mailto:kaushikankit496@gmail.com" aria-label="Email Ankit Kaushik Sharma"></a>
+          <a class="ov-link" data-ov="linkedin" href="https://www.linkedin.com/in/ankit-kaushik-sharma-1797b7433" target="_blank" rel="noopener" aria-label="Open Ankit Kaushik Sharma on LinkedIn"></a>
+        </div>
+      </div>
+      <ul class="sr-only" aria-label="Selected works">
+        <li>VAJRA GP — multiplayer 3D racing game in the browser, built with Three.js. Live at vajra-gp.vercel.app.</li>
+        <li>Dawai Bolti Hai — Hindi voice medicine companion for elderly users, with family alerts. Live at innovation-scaler.vercel.app.</li>
+        <li>SkillSwap — peer skill-exchange web app paid in time credits. Live at skill-swap-eta-teal.vercel.app.</li>
+        <li>Ultrasonic Radar — Arduino, HC-SR04 and servo with a live radar UI. Hardware demo.</li>
+      </ul>
+      <div id="book">
+        <!-- cover -->
+        <div class="page cover cover-front" data-density="hard">
+          <img class="cover-full" src="assets/cover-portfolio-v18.jpg" alt="Ankit Kaushik Sharma — black-and-white halftone close-up portrait, a cream card clipped over the lower face reading Ankit Kaushik Sharma, Portfolio, Selected Works Vol. 01, 2026" fetchpriority="high">
+        </div>
+
+        <!-- page 1 · VAJRA GP -->
+        <article class="page page-left">
+          <div class="page-inner">
+            <div class="pg-top"><span><span class="pg-idx">01</span> &nbsp;·&nbsp; Multiplayer 3D Racing</span><span>2026</span></div>
+            <div class="pg-photo"><img src="assets/vajra-v18.jpg" alt="VAJRA GP showroom — the red Concept GT on its platform with the Ferrari 458 and VAJRA F1 beside it, multiplayer lobby and Race Solo controls below" decoding="async"></div>
+            <h3 class="pg-title">VAJRA GP</h3>
+            <p class="pg-desc">A full 3D racing game in the browser. Solo vs 7 AI bots, or race friends online.</p>
+            <div class="pg-foot">
+              <div class="tags"><span>Three.js</span><span>Multiplayer</span><span>Live Online</span></div>
+              <div class="live-link"><span><span class="dot"></span>Live</span><a class="live-url" href="https://vajra-gp.vercel.app" target="_blank" rel="noopener">vajra-gp.vercel.app <span class="arrow">↗</span></a></div>
+              <div class="pg-num">— 01 —</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- page 2 · DAWAI BOLTI HAI -->
+        <article class="page page-right">
+          <div class="page-inner">
+            <div class="pg-top"><span><span class="pg-idx">02</span> &nbsp;·&nbsp; Voice AI</span><span>2026</span></div>
+            <div class="pg-photo"><img src="assets/dawai-v18.jpg" alt="Dawai Bolti Hai — voice-first medicine companion for elderly patients, with Hindi reminder, voice confirm and family alert" decoding="async"></div>
+            <h3 class="pg-title">Dawai Bolti Hai</h3>
+            <p class="pg-desc">A Hindi voice companion for elderly users: spoken reminders, voice confirmation, and a family alert on a missed dose.</p>
+            <div class="pg-foot">
+              <div class="tags"><span>Voice AI</span><span>Hindi</span><span>Hackathon Build</span></div>
+              <div class="live-link"><span><span class="dot"></span>Live</span><a class="live-url" href="https://innovation-scaler.vercel.app" target="_blank" rel="noopener">innovation-scaler.vercel.app <span class="arrow">↗</span></a></div>
+              <div class="pg-num">— 02 —</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- page 3 · SKILLSWAP -->
+        <article class="page page-left">
+          <div class="page-inner">
+            <div class="pg-top"><span><span class="pg-idx">03</span> &nbsp;·&nbsp; Web App</span><span>2026</span></div>
+            <div class="pg-photo"><img src="assets/skillswap-v18.jpg" alt="SkillSwap live site — Teach one hour, learn one hour: the peer skill-exchange marketplace with time credits" decoding="async"></div>
+            <h3 class="pg-title">SkillSwap</h3>
+            <p class="pg-desc">Students teach what they know and learn what they don’t, paid in time credits instead of money.</p>
+            <div class="pg-foot">
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="live-link"><span><span class="dot"></span>Live</span><a class="live-url" href="https://skill-swap-eta-teal.vercel.app" target="_blank" rel="noopener">skill-swap-eta-teal.vercel.app <span class="arrow">↗</span></a></div>
+              <div class="pg-num">— 03 —</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- page 4 · RADAR -->
+        <article class="page page-right">
+          <div class="page-inner">
+            <div class="pg-top"><span><span class="pg-idx">04</span> &nbsp;·&nbsp; Robotics</span><span>2026</span></div>
+            <div class="pg-photo"><img src="assets/radar-v18.jpg" alt="Ultrasonic radar project — HC-SR04 sensor on a blue servo in front of a Mac showing the live radar sweep" decoding="async"></div>
+            <h3 class="pg-title">Ultrasonic Radar</h3>
+            <p class="pg-desc">An HC-SR04 sensor on a servo sweeps the room while an Arduino streams distances to a live radar UI.</p>
+            <div class="pg-foot">
+              <div class="tags"><span>Arduino</span><span>HC-SR04</span><span>Live Radar UI</span></div>
+              <div class="live-link built-only"><span><span class="dot"></span>Built</span><span class="live-url">Hardware demo</span></div>
+              <div class="pg-num">— 04 —</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- closing page -->
+        <div class="page cover" data-density="hard">
+          <div class="closing-inner">
+            <div class="cover-kicker">End of volume 01</div>
+            <h3 style="margin-top:1.4rem">The next page<br><span class="serif">is being built.</span></h3>
+            <p>New builds ship often.<br><a href="mailto:kaushikankit496@gmail.com">kaushikankit496@gmail.com</a><br><a href="https://www.linkedin.com/in/ankit-kaushik-sharma-1797b7433" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+            <div class="cover-foot" style="margin-top:2.6rem"><span>Ankit Kaushik Sharma</span><span>2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-controls">
+        <button class="book-btn" id="bookPrev" type="button">← Prev</button>
+        <div class="book-ind" id="bookInd">Cover</div>
+        <button class="book-btn" id="bookNext" type="button">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="label" data-reveal><span class="idx">04</span> Journey — 2026</div>
+    <div class="j-list" id="jList">
+      <svg class="j-path" aria-hidden="true">
+        <path class="track" id="jTrack" d=""/>
+        <path class="trail" id="jTrail" d=""/>
+        <path class="drawn" id="jDrawn" d=""/>
+      </svg>
+      <div class="j-arrow" id="jArrow" aria-hidden="true">
+        <svg id="jArrowHead" viewBox="0 0 34 52" fill="none" aria-hidden="true"><defs><linearGradient id="jArrowGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#e8c9a0"/><stop offset="1" stop-color="#c07a35"/></linearGradient><linearGradient id="jTailGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0aa6e" stop-opacity=".9"/><stop offset="1" stop-color="#c07a35" stop-opacity="0"/></linearGradient></defs><path d="M17 1 L30 20 L17 14.5 L4 20 Z" fill="url(#jArrowGrad)"/><path d="M17 14.5 L19.4 14.5 L17.9 50 L16.1 50 Z" fill="url(#jTailGrad)"/><path d="M17 3.5 L17 13" stroke="rgba(255,255,255,.85)" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </div>
+      <div class="j-row">
+        <div class="j-when">Dec 2026</div>
+        <h3>VAJRA GP goes live</h3>
+        <p>Multiplayer 3D racing, live on the open web.</p>
+      </div>
+      <div class="j-row">
+        <div class="j-when">2026</div>
+        <h3>Dawai Bolti Hai — hackathon season</h3>
+        <p>With Ayush Kumar, team Bob The Builder: a Hindi voice medicine companion.</p>
+      </div>
+      <div class="j-row">
+        <div class="j-when">Oct 2026</div>
+        <h3>Brightloop at Odoo × FLUX</h3>
+        <p>Team of four, 8-hour virtual round: a subscription manager.</p>
+      </div>
+      <div class="j-row">
+        <div class="j-when">2026</div>
+        <h3>The start — PW Institute of Innovation</h3>
+        <p>Began B.Tech CSE (AI). Two goals: master Java, speak with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="label" data-reveal><span class="idx">05</span> What's next</div>
+    <h2 data-split-lines>GET IN<br>TOUCH</h2>
+    <div data-reveal>
+      <a class="mail-link" href="mailto:kaushikankit496@gmail.com">kaushikankit496@gmail.com</a>
+    </div>
+    <div class="socials" data-reveal>
+      <a href="https://www.linkedin.com/in/ankit-kaushik-sharma-1797b7433" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/kaushikankitsharma" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Ankit Kaushik Sharma — © 2026</span>
+  <span>Lucknow, India</span>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+var hasGsap = typeof window.gsap !== "undefined";
+var hasST = hasGsap && typeof window.ScrollTrigger !== "undefined";
+/* weak device: few cores / little RAM. soft = also every touch device. Both skip blur filters and trim the heavy canvases */
+var LOW = !!((navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
+var soft = !fine || LOW;
+
+/* ================= sound: real-feeling, synthesized, no files, no buttons =================
+   Silent until the first tap / click / key (browser rule), then always on.
+   No loops, no music — only: page turn (grab + swish + soft landing),
+   link / button taps, pen scratch while the About writes, hacker blips
+   with a final "ding" when the name decodes, a woody tick on the journey. */
+var Snd = (function(){
+  var ctx, master, nb, lastFlip = 0, lastHack = 0, lastTick = 0, penSrc = null, penGain = null, penFilt = null;
+  function init(){
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC();
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
+    master = ctx.createGain(); master.gain.value = 1.7; master.connect(comp); comp.connect(ctx.destination);
+    nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    var d = nb.getChannelData(0), b0 = 0;
+    for (var i = 0; i < d.length; i++){ var w = Math.random() * 2 - 1; b0 = .72 * b0 + .28 * w; d[i] = w * .6 + b0 * .9; }
+  }
+  function ok(){ return ctx && ctx.state === "running"; }
+  function noise(t, dur, type, f0, f1, q, g, att){
+    var src = ctx.createBufferSource(); src.buffer = nb;
+    var f = ctx.createBiquadFilter(); f.type = type; f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1), t + dur);
+    var a = ctx.createGain(), at = att || Math.min(.03, dur / 3);
+    a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + at); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    src.connect(f); f.connect(a); a.connect(master);
+    src.start(t, Math.random() * 1.2); src.stop(t + dur + .05);
+  }
+  function tone(t, dur, f0, f1, g, type){
+    var o = ctx.createOscillator(); o.type = type || "sine";
+    o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    var a = ctx.createGain(); a.gain.setValueAtTime(.0001, t);
+    a.gain.exponentialRampToValueAtTime(g, t + .006); a.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(a); a.connect(master); o.start(t); o.stop(t + dur + .02);
+  }
+  return {
+    unlock: function(){ init(); if (ctx && ctx.state !== "running") ctx.resume(); },
+    ready: ok,
+    /* link tap: light, glassy */
+    click: function(){ if (!ok()) return; var t = ctx.currentTime; tone(t, .06, 1500, 900, .09, "triangle"); noise(t, .025, "bandpass", 3600, 2400, 2, .1); },
+    /* button: a soft wooden thock */
+    thock: function(){ if (!ok()) return; var t = ctx.currentTime; tone(t, .11, 260, 120, .26); noise(t, .045, "lowpass", 1300, 500, 1, .16); },
+    /* journey dot passed: dry woody tick */
+    tick: function(){ if (!ok()) return; var t = ctx.currentTime; if (t - lastTick < .12) return; lastTick = t; tone(t, .07, 660, 420, .09, "triangle"); noise(t, .02, "bandpass", 2600, 1800, 3, .07); },
+    /* a real page turn: finger grab, long air swish, rustle, soft landing on the stack */
+    flip: function(){
+      if (!ok()) return; var t = ctx.currentTime; if (t - lastFlip < .18) return; lastFlip = t;
+      noise(t, .06, "bandpass", 2200, 3600, 1.1, .3, .01);
+      noise(t + .02, .36, "bandpass", 2800, 800, .8, .42, .09);
+      noise(t + .05, .26, "highpass", 4800, 2400, .5, .13, .06);
+      noise(t + .3, .1, "lowpass", 700, 220, .8, .34, .008);
+      tone(t + .3, .13, 120, 58, .26);
+    },
+    /* nib on paper — driven by pen speed */
+    penMove: function(v){
+      if (!ok()) return;
+      if (!penSrc){
+        penSrc = ctx.createBufferSource(); penSrc.buffer = nb; penSrc.loop = true;
+        penFilt = ctx.createBiquadFilter(); penFilt.type = "bandpass"; penFilt.frequency.value = 3400; penFilt.Q.value = 1.3;
+        penGain = ctx.createGain(); penGain.gain.value = 0;
+        penSrc.connect(penFilt); penFilt.connect(penGain); penGain.connect(master); penSrc.start();
+      }
+      var t = ctx.currentTime;
+      penGain.gain.setTargetAtTime(v > 0 ? .05 * (.55 + Math.random() * .6) : 0, t, .012);
+      penFilt.frequency.setTargetAtTime(2600 + Math.random() * 2400, t, .02);
+    },
+    penOff: function(){
+      if (!penSrc) return;
+      try { penGain.gain.setTargetAtTime(0, ctx.currentTime, .03); var s = penSrc; setTimeout(function(){ try { s.stop(); } catch (e) {} }, 300); } catch (e) {}
+      penSrc = null;
+    },
+    /* cover opens / closes: leather creak + soft board thud */
+    open: function(opening){
+      if (!ok()) return; var t = ctx.currentTime;
+      noise(t, .55, "lowpass", opening ? 260 : 520, opening ? 700 : 180, 1.4, .22, .18);
+      tone(t, .5, opening ? 70 : 95, opening ? 95 : 55, .05, "sawtooth");
+      noise(t + .42, .12, "lowpass", 500, 150, .8, .3, .01); tone(t + .42, .16, 90, 45, .3);
+    },
+    scratch: function(){ if (!ok()) return; noise(ctx.currentTime, .07, "bandpass", 2600 + Math.random() * 1800, 1500, 3, .08); },
+    /* name decode: terminal blips; ding when it resolves */
+    hack: function(){
+      if (!ok()) return; var t = ctx.currentTime; if (t - lastHack < .045) return; lastHack = t;
+      tone(t, .035, 1100 + Math.random() * 1900, 900 + Math.random() * 1200, .075, "square");
+      if (Math.random() < .35) noise(t, .02, "highpass", 5000, 3000, 1, .08);
+    },
+    ding: function(){
+      if (!ok()) return; var t = ctx.currentTime;
+      tone(t, .7, 1568, 1568, .13); tone(t + .005, .5, 2349, 2349, .06); tone(t + .09, .6, 2093, 2093, .07);
+    },
+    pop: function(){ if (!ok()) return; noise(ctx.currentTime, .05, "bandpass", 1400 + Math.random() * 1800, 600, 1.6, .09); },
+    whoosh: function(){ if (!ok()) return; noise(ctx.currentTime, .7, "lowpass", 300, 2800, .7, .2, .25); },
+    section: function(){}, flutter: function(){}, crackle: function(){}, thump: function(){}
+  };
+})();
+if (hasST) gsap.registerPlugin(ScrollTrigger);
+var mouse = {x:-999, y:-999};
+
+/* ================= Lenis smooth scroll (open source) + GSAP ScrollTrigger ================= */
+var lenis = null;
+if (!reduced && typeof window.Lenis !== "undefined"){
+  lenis = new Lenis({ duration:0.95, smoothWheel:true });
+  if (hasST){
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+}
+document.querySelectorAll("[data-scroll]").forEach(function(a){
+  a.addEventListener("click", function(e){
+    var target = document.querySelector(a.getAttribute("href"));
+    if (!target) return;
+    if (target.id === "works" && target.parentNode.classList.contains("book-track")) target = target.parentNode; /* the pinned book lives in a track wrapper */
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(target, { offset:0, duration:1.6 });
+    else target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  });
+});
+
+/* ================= scroll progress ================= */
+var progressBar = document.getElementById("progress");
+var progressMax = 0;
+function measureProgress(){ progressMax = document.documentElement.scrollHeight - window.innerHeight; }
+function paintProgress(){
+  progressBar.style.transform = "scaleX(" + (progressMax > 0 ? Math.min(1, window.scrollY / progressMax) : 0) + ")";
+}
+window.addEventListener("scroll", paintProgress, {passive:true});
+window.addEventListener("resize", function(){ measureProgress(); paintProgress(); });
+window.addEventListener("load", function(){ measureProgress(); paintProgress(); });
+setTimeout(measureProgress, 1200); setTimeout(measureProgress, 3500);
+measureProgress();
+paintProgress();
+
+/* ================= per-letter mask split ================= */
+function splitChars(el){
+  var label = el.textContent.replace(/\s+/g, " ").trim();
+  el.setAttribute("aria-label", label);
+  function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if (child.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        child.textContent.split("").forEach(function(ch){
+          if (ch === " "){ frag.appendChild(document.createTextNode(" ")); return; }
+          var wrap = document.createElement("span"); wrap.className = "char-wrap"; wrap.setAttribute("aria-hidden","true");
+          var inner = document.createElement("span"); inner.className = "char"; inner.textContent = ch;
+          wrap.appendChild(inner); frag.appendChild(wrap);
+        });
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === 1 && child.tagName !== "BR"){
+        walk(child);
+      }
+    });
+  }
+  walk(el);
+  return el.querySelectorAll(".char");
+}
+var heroChars = [];
+document.querySelectorAll(".hero [data-split]").forEach(function(el){
+  heroChars = heroChars.concat(Array.prototype.slice.call(splitChars(el)));
+});
+var headingAnims = [];
+document.querySelectorAll("[data-split-lines]").forEach(function(el){
+  headingAnims.push({ el:el, chars:splitChars(el) });
+});
+
+/* ================= hero name: decode-scramble ================= */
+var scrambling = false;
+function scrambleName(){
+  if (scrambling || reduced) return;
+  var cs = Array.prototype.slice.call(document.querySelectorAll(".hero-name .char"));
+  if (!cs.length) return;
+  scrambling = true;
+  var real = cs.map(function(c){ return c.textContent; }), G = "01<>/\\{}[]#$%&*+=", t0 = performance.now();
+  var lastB = 0;
+  (function step(now){
+    var k = (now - t0) / 1100, done = true;
+    if (now - lastB > 55){ lastB = now; Snd.hack(); }
+    cs.forEach(function(c, i){
+      if (k >= .12 + i / cs.length * .7 + .18) c.textContent = real[i];
+      else { done = false; c.textContent = G.charAt((Math.random() * G.length) | 0); }
+    });
+    if (done){ scrambling = false; Snd.ding(); } else requestAnimationFrame(step);
+  })(t0);
+}
+/* browsers only allow audio after a user gesture, so the (always-on)
+   sound unlocks silently on the first tap / click / key press */
+var firstGesture = false;
+["pointerdown","pointerup","mousedown","touchstart","touchend","keydown","click"].forEach(function(ev){
+  window.addEventListener(ev, function(){
+    Snd.unlock();
+    var sh = document.getElementById("sndHint"); if (sh) sh.classList.add("gone");
+    /* the hero name decoded before audio was allowed: decode once more, now with sound */
+    if (!firstGesture){ firstGesture = true; if (window.scrollY < 300) setTimeout(scrambleName, 220); }
+  }, { passive:true });
+});
+document.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  if (e.target.closest("a")){ Snd.unlock(); setTimeout(function(){ Snd.click(); }, 30); }
+  else if (e.target.closest("button")){ Snd.unlock(); setTimeout(function(){ Snd.thock(); }, 30); }
+});
+var heroNameEl = document.querySelector(".hero-name");
+if (fine && heroNameEl) heroNameEl.addEventListener("mouseenter", scrambleName);
+var clkEl = document.getElementById("clk");
+function clockTick(){
+  try { clkEl.textContent = " · " + new Date().toLocaleTimeString("en-GB", { timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit" }) + " IST"; } catch(e){}
+}
+if (clkEl){ clockTick(); setInterval(clockTick, 30000); }
+
+/* ================= preloader → hero entrance ================= */
+var pre = document.getElementById("preloader");
+var preNum = document.getElementById("preNum");
+var preBar = document.getElementById("preBar");
+if (hasGsap && !reduced) gsap.set(heroChars, { yPercent:115 });
+if (hasGsap && !reduced) gsap.set(".hero-meta", { opacity:0, y:14 });
+var preStart = performance.now(), preShown = 0;
+(function preTick(now){
+  /* real loading: the bar holds at 92% until the book has actually been built (6s safety cap) */
+  var el = now - preStart, ready = window.__bookReady || el > 6000;
+  var p = Math.min(el / 950, 1), eased = 1 - Math.pow(1 - p, 3);
+  preShown += ((ready ? 1 : Math.min(eased, .92)) - preShown) * .18;
+  if (ready && 1 - preShown < .004) preShown = 1;
+  preNum.textContent = Math.round(preShown * 100);
+  preBar.style.transform = "scaleX(" + preShown + ")";
+  if (preShown < 1 || el < 950){ requestAnimationFrame(preTick); return; }
+  var go = function(){
+    document.body.classList.add("ready"); /* nav appears with the curtain, not after it */
+    if (hasGsap && !reduced){
+      var tl = gsap.timeline();
+      tl.to(pre, { yPercent:-100, duration:.95, ease:"power4.inOut" })
+        .set(pre, { display:"none" })
+        .call(function(){ document.body.classList.add("ready"); }, null, "-=.4")
+        .to(heroChars, { yPercent:0, duration:1.05, ease:"power4.out", stagger:.018 }, "-=.45")
+        .call(scrambleName, null, "<+=.2")
+        .to(".hero-meta", { opacity:1, y:0, duration:.8, ease:"power3.out", stagger:.08 }, "-=.7");
+    } else {
+      pre.style.display = "none";
+      document.body.classList.add("ready");
+    }
+  };
+  setTimeout(go, 60); /* no enter gate — sound unlocks on first interaction */
+})(preStart);
+
+/* ================= cursor: difference dot + ring ================= */
+if (fine){
+  var dot = document.getElementById("cDot"), ring = document.getElementById("cRing");
+  var rx = -999, ry = -999, ringScale = 1, ringTarget = 1;
+  window.addEventListener("mousemove", function(e){
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    var contactEl = document.getElementById("contact"), vh2 = window.innerHeight;
+    if (contactEl){ var cr = contactEl.getBoundingClientRect(); if (cr.bottom > 0 && cr.top < vh2){ contactEl.style.setProperty("--cx", (e.clientX - cr.left) + "px"); contactEl.style.setProperty("--cy", (e.clientY - cr.top) + "px"); } }
+if (window.scrollY < window.innerHeight){ var heroEl2 = document.getElementById("hero"), hs = heroEl2.style;
+      hs.setProperty("--mx", e.clientX + "px"); hs.setProperty("--my", (e.clientY + window.scrollY) + "px");
+      hs.setProperty("--hx", ((0.5 - e.clientX / Math.max(1, window.innerWidth)) * 12).toFixed(1) + "px");
+      hs.setProperty("--hy", ((0.5 - e.clientY / Math.max(1, window.innerHeight)) * 8).toFixed(1) + "px"); }
+    dot.style.transform = "translate(" + (e.clientX - 3) + "px," + (e.clientY - 3) + "px)";
+  }, {passive:true});
+  (function ringLoop(){
+    requestAnimationFrame(ringLoop);
+    if (Math.abs(mouse.x - rx) < .1 && Math.abs(mouse.y - ry) < .1 &&
+        Math.abs(ringTarget - ringScale) < .002) return;
+    rx += (mouse.x - rx) * 0.16; ry += (mouse.y - ry) * 0.16;
+    ringScale += (ringTarget - ringScale) * 0.18;
+    ring.style.transform = "translate(" + (rx - 16) + "px," + (ry - 16) + "px) scale(" + ringScale.toFixed(3) + ")";
+  })();
+  document.querySelectorAll("a, button, .skill, .pg-photo").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ ringTarget = 1.9; });
+    el.addEventListener("mouseleave", function(){ ringTarget = 1; });
+  });
+
+  /* subtle magnetic pull on links and book buttons */
+  document.querySelectorAll(".mail-link, .socials a, .tn-links a, .tn-brand, .book-btn").forEach(function(el){
+    el.addEventListener("mousemove", function(e){
+      var r = el.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.style.transition = "transform .15s ease-out";
+      var k = el.classList.contains("book-btn") ? 0.16 : 0.22;
+      el.style.transform = "translate(" + dx * k + "px," + dy * (k + 0.1) + "px)";
+    });
+    el.addEventListener("mouseleave", function(){
+      el.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)";
+      el.style.transform = "";
+    });
+  });
+  /* gentle 3D tilt on project photos (fallback pages; the 3D book tilts as a whole) */
+  document.querySelectorAll(".pg-photo").forEach(function(el){
+    el.addEventListener("mousemove", function(e){
+      var r = el.getBoundingClientRect();
+      var px2 = (e.clientX - r.left) / Math.max(1, r.width) - .5;
+      var py2 = (e.clientY - r.top) / Math.max(1, r.height) - .5;
+      el.style.transition = "transform .18s ease-out,box-shadow .55s var(--ease)";
+      el.style.transform = "rotateY(" + (px2 * 6).toFixed(2) + "deg) rotateX(" + (-py2 * 6).toFixed(2) + "deg) translateZ(6px)";
+    });
+    el.addEventListener("mouseleave", function(){
+      el.style.transition = "transform .7s var(--ease),box-shadow .55s var(--ease)";
+      el.style.transform = "";
+    });
+  });
+} else {
+  window.addEventListener("touchmove", function(e){
+    if (e.touches.length){ mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+  }, {passive:true});
+}
+
+/* ================= count-up stats ================= */
+function countUp(el){
+  var target = parseFloat(el.dataset.count);
+  var dec = parseInt(el.dataset.dec || "0", 10), pad = parseInt(el.dataset.pad || "0", 10);
+  function fmt(v){ var t = v.toFixed(dec); while (t.length < pad) t = "0" + t; return t; }
+  if (reduced || !hasGsap){ el.textContent = fmt(target); return; }
+  var obj = { v:0 };
+  gsap.to(obj, { v:target, duration:1.5, ease:"power3.out",
+    onUpdate:function(){ el.textContent = fmt(obj.v); },
+    scrollTrigger: hasST ? { trigger:el, start:"top 88%", once:true } : null });
+}
+document.querySelectorAll("[data-count]").forEach(countUp);
+
+/* ================= marquee — slow, steady, minimal ================= */
+var track = document.getElementById("marqueeTrack");
+if (track){
+  var mqSet = track.innerHTML;
+  track.innerHTML = mqSet + mqSet + mqSet + mqSet; /* four sets: half the track always covers the viewport */
+  if (!reduced){
+    var mx = 0, mqHalf = 0, mqVisible = true, mqLast = performance.now();
+    function mqMeasure(){ mqHalf = track.scrollWidth / 2; }
+    mqMeasure();
+    window.addEventListener("resize", mqMeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mqMeasure);
+    if ("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ mqVisible = en[0].isIntersecting; },
+        { rootMargin:"120px" }).observe(track.parentElement);
+    }
+    (function marqueeLoop(now){
+      requestAnimationFrame(marqueeLoop);
+      var dt = Math.min(50, now - mqLast); mqLast = now;
+      if (!mqVisible || !mqHalf) return;
+      mx -= dt * 0.028; /* ~28px/s — a quiet drift, never racing */
+      if (mx <= -mqHalf) mx += mqHalf;
+      track.style.transform = "translate3d(" + mx.toFixed(1) + "px,0,0)";
+    })(mqLast);
+  }
+}
+
+/* ================= GSAP scroll choreography ================= */
+if (hasST && !reduced){
+  /* generic reveals */
+  gsap.utils.toArray("[data-reveal]").forEach(function(el){
+    var rv = { y:44, opacity:0, duration:1.05, ease:"power3.out", scrollTrigger:{ trigger:el, start:"top 88%", once:true } };
+    if (!soft) rv.filter = "blur(10px)"; /* blur is costly on phones */
+    gsap.from(el, rv);
+  });
+
+  /* big headings: letters rise through their masks */
+  headingAnims.forEach(function(h){
+    gsap.from(h.chars, { yPercent:115, duration:1.1, ease:"power4.out", stagger:.028,
+      scrollTrigger:{ trigger:h.el, start:"top 85%", once:true } });
+  });
+
+  /* statement: word-by-word blur reveal, scrubbed */
+  var st = document.getElementById("statementText");
+  if (st){
+    (function splitWords(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(" ")); return; }
+            var s = document.createElement("span"); s.className = "w"; s.textContent = part;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1){
+          var s2 = document.createElement("span"); s2.className = "w " + child.className;
+          s2.textContent = child.textContent;
+          node.replaceChild(s2, child);
+        }
+      });
+    })(st);
+    gsap.fromTo(st.querySelectorAll(".w"),
+      soft ? { opacity:.13, y:10 } : { opacity:.13, filter:"blur(7px)", y:10 },
+      { opacity:1, filter:soft ? "none" : "blur(0px)", y:0, stagger:.06, ease:"none",
+        scrollTrigger:{ trigger:st, start:"top 82%", end:"bottom 45%", scrub:.6 } });
+  }
+
+  /* hero human leaves as a whole — fades, shrinks and softens, never sliced */
+  gsap.fromTo("#bg", soft ? { opacity:1, scale:1, yPercent:0 } : { opacity:1, scale:1, filter:"blur(0px)", yPercent:0 },
+    soft ? { opacity:0, scale:.92, yPercent:-4, ease:"none", immediateRender:false,
+      scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom 30%", scrub:.4 } } :
+    { opacity:0, scale:.92, filter:"blur(10px)", yPercent:-4, ease:"none", immediateRender:false,
+      scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom 30%", scrub:.4 } });
+  gsap.fromTo(".hero-mid, .hero-meta", { opacity:1, y:0 },
+    { opacity:0, y:-30, ease:"none", immediateRender:false,
+      scrollTrigger:{ trigger:".hero", start:"top top", end:"55% top", scrub:.4 } });
+
+
+  window.addEventListener("load", function(){ ScrollTrigger.refresh(); });
+}
+
+
+
+/* ================= journey arrow — a wandering trail, not a ruler line =================
+   The route is a hand-feeling meander (two slow sines) with two curls
+   where the arrow loops back on itself. Arrow position, rotation, the
+   bright line and its glow all come from one arc-length value, so the tip
+   never separates from the line. Dots sit on the path where it passes
+   each entry. Vanilla JS, no CDN. */
+(function initJourney(){
+  var jList = document.getElementById("jList");
+  var jDrawn = document.getElementById("jDrawn"), jTrail = document.getElementById("jTrail"), jTrack = document.getElementById("jTrack");
+  var jArrow = document.getElementById("jArrow"), jHead = document.getElementById("jArrowHead");
+  var svg = jList && jList.querySelector(".j-path");
+  if (!jList || !jDrawn || !jArrow || !svg) return;
+  var rows = Array.prototype.slice.call(jList.querySelectorAll(".j-row"));
+  var P = [], cum = [], fmap = [], L = 1, W = 80, H = 600, built = "";
+  var ang = 0, haveAng = false, cur = 0, jLast = performance.now(), lastS = 0, wasPassed = [];
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function sm(t){ t = clamp01(t); return t * t * (3 - 2 * t); }
+
+  function build(){
+    var mob = window.innerWidth <= 760;
+    var cs = getComputedStyle(jList), padL = parseFloat(cs.paddingLeft) || 90;
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    W = Math.round(padL - (mob ? 8 : 16)); H = Math.max(200, jList.offsetHeight);
+    var key = W + "x" + H + "x" + rows.length;
+    if (key === built) return; built = key;
+    var cx = W * .5, A = mob ? W * .25 : W * .29, R = mob ? W * .19 : W * .19, a = R * .6;
+    /* curls sit on the borders between entries (rows 1 and 3) */
+    var loops = [];
+    [1, 2, 3].forEach(function(i, n){
+      if (rows[i]){ var y = rows[i].offsetTop - 16; if (y > 70 && y < H - 130 && (!loops.length || y - loops[loops.length-1].y > 190)) loops.push({ y:y, h:2 * Math.PI * a, dir:n % 2 ? -1 : 1 }); }
+    });
+    function win(y){
+      var w = 1;
+      loops.forEach(function(l){ var d = y < l.y ? l.y - y : (y > l.y + l.h ? y - l.y - l.h : 0); w = Math.min(w, sm(d / 64)); });
+      return w * sm(Math.min(y, H - y) / 70);
+    }
+    function mean(y){ return A * (.64 * Math.sin(y / 96 + .6) + .36 * Math.sin(y / 41 + 2.2)) * win(y); }
+    P = [[cx, 3]];
+    var y = 3, li = 0;
+    while (y < H - 4){
+      if (li < loops.length && y >= loops[li].y){
+        var lp = loops[li++];
+        for (var th = .14; th <= Math.PI * 2 + .001; th += .14){
+          P.push([cx + lp.dir * R * (Math.cos(th) - 1), lp.y + a * th + R * Math.sin(th)]);
+        }
+        y = lp.y + lp.h; continue;
+      }
+      y += 3; P.push([cx + mean(y), Math.min(y, H - 3)]);
+    }
+    P.push([cx, H - 2]);
+    cum = [0]; L = 0;
+    for (var i = 1; i < P.length; i++){ L += Math.hypot(P[i][0] - P[i-1][0], P[i][1] - P[i-1][1]); cum.push(L); }
+    /* scroll->arc map: half by arc length, half by depth, so the arrow keeps pace with the entries */
+    fmap = []; var ym = 0;
+    for (var j = 0; j < P.length; j++){ ym = Math.max(ym, P[j][1]); fmap.push(.5 * cum[j] / L + .5 * ym / H); }
+    var d = "M" + P.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
+    [jTrack, jTrail, jDrawn].forEach(function(el){ if (el) el.setAttribute("d", d); });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    /* row dots ride the path */
+    rows.forEach(function(row, k){
+      var dotY = row.offsetTop + (k === 0 ? .85 : 2.75) * rem + 4.5, idx = 0;
+      while (idx < P.length - 1 && P[idx][1] < dotY) idx++;
+      row._ds = cum[idx];
+      row.style.setProperty("--jx", (P[idx][0] - padL - 4.5).toFixed(1) + "px");
+    });
+  }
+  function sFromProgress(p){
+    var lo = 0, hi = fmap.length - 1;
+    while (lo < hi){ var m = (lo + hi) >> 1; if (fmap[m] < p) lo = m + 1; else hi = m; }
+    return cum[lo];
+  }
+  function at(s){
+    s = Math.max(0, Math.min(L, s));
+    var lo = 1, hi = cum.length - 1;
+    while (lo < hi){ var m = (lo + hi) >> 1; if (cum[m] < s) lo = m + 1; else hi = m; }
+    var seg = cum[lo] - cum[lo-1] || 1, f = (s - cum[lo-1]) / seg;
+    return [P[lo-1][0] + (P[lo][0] - P[lo-1][0]) * f, P[lo-1][1] + (P[lo][1] - P[lo-1][1]) * f];
+  }
+  function place(s, quiet){
+    var tip = at(s), a = at(s - 7), b = at(s + 7);
+    var dx = b[0] - a[0], dy = b[1] - a[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+    var target = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    if (!haveAng){ ang = target; haveAng = true; }
+    else { while (target - ang > 180) target -= 360; while (target - ang < -180) target += 360; ang += (target - ang) * (quiet ? 1 : .4); }
+    var tipOff = (window.innerWidth <= 760 ? 44 : 52) / 2 - 1;
+    jArrow.style.transform = "translate(" + (tip[0] - ux * tipOff).toFixed(1) + "px," + (tip[1] - uy * tipOff).toFixed(1) + "px)";
+    if (jHead) jHead.style.transform = "rotate(" + ang.toFixed(1) + "deg)";
+    var big = L + 10;
+    jDrawn.style.strokeDasharray = s.toFixed(1) + " " + big;
+    if (jTrail){ var tl = Math.min(110, s); jTrail.style.strokeDasharray = tl.toFixed(1) + " " + big; jTrail.style.strokeDashoffset = (-(s - tl)).toFixed(1); }
+    rows.forEach(function(row, k){
+      var pass = s >= (row._ds || 1e9) - 2;
+      if (pass !== !!wasPassed[k]){
+        wasPassed[k] = pass; row.classList.toggle("passed", pass);
+        if (pass && !quiet && Snd.tick) Snd.tick();
+      }
+    });
+  }
+  build();
+  if (reduced){
+    place(L, true);
+    return;
+  }
+  place(0, true);
+  var rb;
+  function rebuild(){ clearTimeout(rb); rb = setTimeout(function(){ build(); place(sFromProgress(cur), true); }, 120); }
+  window.addEventListener("resize", rebuild);
+  window.addEventListener("load", rebuild);
+  if (window.ResizeObserver) new ResizeObserver(rebuild).observe(jList);
+  (function journeyLoop(now){
+    requestAnimationFrame(journeyLoop);
+    var jdt = Math.min(50, now - jLast); jLast = now;
+    var rect = jList.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (rect.bottom < -240 || rect.top > vh + 240) return;
+    var startTop = vh * .68;
+    var endTop = vh * .45 - rect.height;
+    var target = clamp01((startTop - rect.top) / Math.max(1, startTop - endTop));
+    cur += (target - cur) * (1 - Math.exp(-jdt * .0075));
+    if (Math.abs(target - cur) < .0004) cur = target;
+    place(sFromProgress(cur));
+    rows.forEach(function(row){
+      var rowTop = rect.top + row.offsetTop;
+      var pr = clamp01((vh * .78 - rowTop) / Math.max(1, vh * .36));
+      if (Math.abs(pr - (row._pr || 0)) < .008) return;
+      row._pr = pr;
+      row.style.clipPath = "circle(" + (pr * 145).toFixed(1) + "% at 0% 18%)";
+      row.style.opacity = (.25 + .75 * pr).toFixed(3);
+    });
+  })(performance.now());
+})();
+
+/* ================= real curling-page 3D book =================
+   Technique (same family as Shabbar07/book-3d and shiarauzo/book-flip):
+   each sheet is subdivided into vertical strips; while flipping, every
+   strip is placed along an integrated arc whose angle lags toward the
+   outer edge, so the paper bends and curls instead of rotating flat.
+   Page faces are canvas textures (real photo + text). This static page
+   has no bundler/npm, so the React package itself cannot be installed;
+   the geometry is implemented faithfully in vanilla JS + CSS 3D. */
+(function initBook(){
+  var stage = document.getElementById("bookStage3d");
+  var bookEl = document.getElementById("book3d");
+  if (!stage || !bookEl || reduced){ window.__bookReady = 1; return; } /* fallback pages stay visible */
+  var prevBtn = document.getElementById("bookPrev");
+  var nextBtn = document.getElementById("bookNext");
+  var ind = document.getElementById("bookInd");
+
+  var PAGES = [
+    { kind:"cover", img:"assets/cover-portfolio-v18.jpg" },
+    { kind:"project", idx:"01", cat:"Multiplayer 3D Racing", title:"VAJRA GP", img:"assets/vajra-v18.jpg",
+      desc:"A full 3D racing game in the browser. Solo vs 7 AI bots, or race friends online.",
+      tags:["Three.js","Multiplayer","Live Online"], live:"vajra-gp.vercel.app" },
+    { kind:"project", idx:"02", cat:"Voice AI", title:"Dawai Bolti Hai", img:"assets/dawai-v18.jpg",
+      desc:"A Hindi voice companion for elderly users: spoken reminders, voice confirmation, and a family alert on a missed dose.",
+      tags:["Voice AI","Hindi","Hackathon Build"], live:"innovation-scaler.vercel.app" },
+    { kind:"project", idx:"03", cat:"Web App", title:"SkillSwap", img:"assets/skillswap-v18.jpg",
+      desc:"Students teach what they know and learn what they don’t, paid in time credits instead of money.",
+      tags:["HTML","CSS","JavaScript"], live:"skill-swap-eta-teal.vercel.app" },
+    { kind:"project", idx:"04", cat:"Robotics", title:"Ultrasonic Radar", img:"assets/radar-v18.jpg",
+      desc:"An HC-SR04 sensor on a servo sweeps the room while an Arduino streams distances to a live radar UI.",
+      tags:["Arduino","HC-SR04","Live Radar UI"], live:null },
+    { kind:"closing" }
+  ];
+  var SHEETS = 3, STRIPS = LOW ? 10 : (window.innerWidth < 640 ? 12 : 16);
+  var TW = 900, TH = 1200; /* logical texture space per page — 3:4, matching the cover print */
+  var TS = LOW ? .6 : (window.innerWidth < 640 ? .82 : .9); /* actual pixels: smaller decode, same drawing */
+
+  /* ---------- draw page-face textures on canvas ---------- */
+  function wrap(ctx, text, x, y, maxW, lh){
+    var words = text.split(" "), line = "", yy = y;
+    for (var i = 0; i < words.length; i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, yy); line = words[i]; yy += lh; }
+      else line = test;
+    }
+    if (line) ctx.fillText(line, x, yy);
+    return yy;
+  }
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function paperTexture(ctx, dark){
+    /* fibres + speckles so pages read as paper, not flat colour */
+    for (var i = 0; i < 900; i++){
+      var x = Math.random() * TW, y = Math.random() * TH;
+      ctx.fillStyle = Math.random() < .5 ? (dark ? "rgba(255,226,200,.05)" : "rgba(147,81,31,.055)") : (dark ? "rgba(0,0,0,.14)" : "rgba(255,255,255,.20)");
+      ctx.fillRect(x, y, 1.6, 1.6);
+    }
+    ctx.strokeStyle = dark ? "rgba(255,226,200,.045)" : "rgba(146,110,72,.10)";
+    ctx.lineWidth = 1;
+    for (var j = 0; j < 80; j++){
+      var fx = Math.random() * TW, fy = Math.random() * TH, a = Math.random() * Math.PI, l = 6 + Math.random() * 16;
+      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(a) * l, fy + Math.sin(a) * l); ctx.stroke();
+    }
+  }
+
+  /* Realistic aged leather: layered wear, pores, creases, worn edges,
+     darkened corners, a soft sheen — no flat colour, no doodles. */
+  function leatherTexture(ctx){
+    var i, x, y, r, rg;
+    for (i = 0; i < 64; i++){ /* large soft wear blotches */
+      x = Math.random() * TW; y = Math.random() * TH; r = 60 + Math.random() * 280;
+      rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      var copper = Math.random() < .55;
+      rg.addColorStop(0, copper ? "rgba(146,90,44," + (.07 + Math.random() * .20) + ")" : "rgba(6,3,1," + (.12 + Math.random() * .26) + ")");
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.save(); ctx.translate(x, y); ctx.scale(1, .4 + Math.random() * .75); ctx.rotate(Math.random() * 3);
+      ctx.translate(-x, -y); ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    for (i = 0; i < 320; i++){ /* mid-scale mottling */
+      x = Math.random() * TW; y = Math.random() * TH; r = 6 + Math.random() * 34;
+      rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, Math.random() < .5 ? "rgba(170,112,60,.10)" : "rgba(0,0,0,.16)");
+      rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    for (i = 0; i < 5000; i++){ /* pores / grain */
+      ctx.fillStyle = Math.random() < .42 ? "rgba(226,186,138,.055)" : "rgba(0,0,0,.20)";
+      ctx.fillRect(Math.random() * TW, Math.random() * TH, 1.4, 1.4);
+    }
+    ctx.lineCap = "round";
+    for (i = 0; i < 34; i++){ /* creases: dark line + light lip */
+      x = Math.random() * TW; y = Math.random() * TH;
+      var a = Math.random() * Math.PI, l = 90 + Math.random() * 340;
+      var mx = x + Math.cos(a) * l * .5 + (Math.random() - .5) * 60;
+      var my = y + Math.sin(a) * l * .5 + (Math.random() - .5) * 60;
+      var ex = x + Math.cos(a) * l, ey = y + Math.sin(a) * l;
+      ctx.strokeStyle = "rgba(0,0,0,.30)"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+      ctx.strokeStyle = "rgba(220,175,120,.10)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x, y + 2.4); ctx.quadraticCurveTo(mx, my + 2.4, ex, ey + 2.4); ctx.stroke();
+    }
+    for (i = 0; i < 70; i++){ /* fine scratches */
+      x = Math.random() * TW; y = Math.random() * TH;
+      var a2 = Math.random() * Math.PI, l2 = 12 + Math.random() * 70;
+      ctx.strokeStyle = Math.random() < .5 ? "rgba(226,186,138,.10)" : "rgba(0,0,0,.24)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a2) * l2, y + Math.sin(a2) * l2); ctx.stroke();
+    }
+    /* worn, lightened edges */
+    for (i = 0; i < 26; i++){
+      ctx.strokeStyle = "rgba(198,150,96," + (.05 + Math.random() * .08) + ")";
+      ctx.lineWidth = 1 + Math.random() * 2.4;
+      var inset = 2 + Math.random() * 22;
+      ctx.strokeRect(inset, inset, TW - inset * 2, TH - inset * 2);
+    }
+    /* darkened corners + overall vignette */
+    [[0,0],[TW,0],[0,TH],[TW,TH]].forEach(function(c){
+      rg = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], 430);
+      rg.addColorStop(0, "rgba(0,0,0,.46)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, TW, TH);
+    });
+    var vg2 = ctx.createRadialGradient(TW/2, TH/2, TH * .30, TW/2, TH/2, TH * .80);
+    vg2.addColorStop(0, "rgba(0,0,0,0)"); vg2.addColorStop(1, "rgba(0,0,0,.42)");
+    ctx.fillStyle = vg2; ctx.fillRect(0, 0, TW, TH);
+    /* soft diagonal sheen, like light on old leather */
+    var sh = ctx.createLinearGradient(0, 0, TW * .9, TH);
+    sh.addColorStop(0, "rgba(255,226,190,.07)"); sh.addColorStop(.38, "rgba(255,226,190,0)");
+    sh.addColorStop(.72, "rgba(0,0,0,.10)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sh; ctx.fillRect(0, 0, TW, TH);
+  }
+  function embossText(ctx, text, x, y){
+    ctx.fillStyle = "rgba(0,0,0,.65)"; ctx.fillText(text, x, y + 2.5);
+    ctx.fillStyle = "rgba(232,201,160,.92)"; ctx.fillText(text, x, y);
+  }
+  function roundCorners(ctx, r, rLeft){
+    /* cut the corners so the sheet itself is softly rounded, never a
+       sharp rectangle — alpha survives in the WebP texture. The cover
+       gets a bigger radius on the spine side, where the cloth wraps
+       round, and a small one on the fore-edge, like his mockup. */
+    ctx.save(); ctx.globalCompositeOperation = "destination-out";
+    [[0,0,1,1,rLeft || r],[TW,0,-1,1,r],[0,TH,1,-1,rLeft || r],[TW,TH,-1,-1,r]].forEach(function(c){
+      ctx.beginPath();
+      ctx.moveTo(c[0], c[1]);
+      ctx.lineTo(c[0] + c[2] * c[4], c[1]);
+      ctx.quadraticCurveTo(c[0], c[1], c[0], c[1] + c[3] * c[4]);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.restore();
+  }
+  function drawPage(page, side, photo){
+    var c = document.createElement("canvas");
+    c.width = Math.round(TW * TS); c.height = Math.round(TH * TS);
+    var ctx = c.getContext("2d"); ctx.scale(TS, TS);
+    if (page.kind === "cover"){
+      /* His exact cover print, full-bleed and uncropped: the page ratio
+         matches the image (3:4), so it fills the cover edge to edge with
+         nothing drawn over it — no wash, no second note, no latch. */
+      ctx.fillStyle = "#e8e6df"; ctx.fillRect(0, 0, TW, TH);
+      if (photo && photo.naturalWidth){
+        ctx.drawImage(photo, 0, 0, TW, TH);
+        /* depth over the exact print: paper grain, spine hinge shading
+           down the left, a soft shadow under the binder clip, and
+           gentle edge shading so it reads as a bound hardcover */
+        for (var gi = 0; gi < 2200; gi++){
+          ctx.fillStyle = Math.random() < .5 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.06)";
+          ctx.fillRect(Math.random() * TW, Math.random() * TH, 1.5, 1.5);
+        }
+        /* the side groove from his mockup: the cloth wraps round the
+           spine on the far left, dips into a soft hinge valley about
+           5% in, then rises over a highlight ridge onto the flat
+           cover. Drawn as one continuous light falloff, full height. */
+        var hinge = ctx.createLinearGradient(0, 0, 158, 0);
+        hinge.addColorStop(0, "rgba(18,14,10,.58)");
+        hinge.addColorStop(.05, "rgba(18,14,10,.34)");
+        hinge.addColorStop(.13, "rgba(255,255,250,.13)");
+        hinge.addColorStop(.21, "rgba(30,22,16,.10)");
+        hinge.addColorStop(.285, "rgba(16,11,7,.44)");
+        hinge.addColorStop(.325, "rgba(16,11,7,.34)");
+        hinge.addColorStop(.39, "rgba(255,252,244,.22)");
+        hinge.addColorStop(.52, "rgba(255,252,244,.06)");
+        hinge.addColorStop(.72, "rgba(30,22,16,.05)");
+        hinge.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = hinge; ctx.fillRect(0, 0, 158, TH);
+        /* groove core + ridge lip, soft-edged so it reads as pressed
+           cloth, not a drawn line */
+        var groove = ctx.createLinearGradient(38, 0, 66, 0);
+        groove.addColorStop(0, "rgba(0,0,0,0)");
+        groove.addColorStop(.38, "rgba(10,7,4,.30)");
+        groove.addColorStop(.55, "rgba(10,7,4,.16)");
+        groove.addColorStop(.78, "rgba(255,252,244,.20)");
+        groove.addColorStop(1, "rgba(255,252,244,0)");
+        ctx.fillStyle = groove; ctx.fillRect(38, 0, 28, TH);
+        ctx.fillStyle = "rgba(255,255,252,.16)"; ctx.fillRect(3, 0, 2, TH);
+        var clipSh = ctx.createRadialGradient(598, 548, 4, 598, 548, 92);
+        clipSh.addColorStop(0, "rgba(0,0,0,.30)");
+        clipSh.addColorStop(.6, "rgba(0,0,0,.12)");
+        clipSh.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.save(); ctx.translate(598, 548); ctx.scale(1, .42); ctx.translate(-598, -548);
+        ctx.fillStyle = clipSh; ctx.beginPath(); ctx.arc(598, 548, 92, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        var edgeR = ctx.createLinearGradient(TW - 26, 0, TW, 0);
+        edgeR.addColorStop(0, "rgba(0,0,0,0)"); edgeR.addColorStop(1, "rgba(0,0,0,.20)");
+        ctx.fillStyle = edgeR; ctx.fillRect(TW - 26, 0, 26, TH);
+        var edgeB = ctx.createLinearGradient(0, TH - 30, 0, TH);
+        edgeB.addColorStop(0, "rgba(0,0,0,0)"); edgeB.addColorStop(1, "rgba(0,0,0,.22)");
+        ctx.fillStyle = edgeB; ctx.fillRect(0, TH - 30, TW, 30);
+        var edgeT = ctx.createLinearGradient(0, 0, 0, 18);
+        edgeT.addColorStop(0, "rgba(255,255,255,.20)"); edgeT.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = edgeT; ctx.fillRect(0, 0, TW, 18);
+      } else {
+        ctx.fillStyle = "#171512"; ctx.textAlign = "center";
+        ctx.font = "600 54px Manrope,sans-serif";
+        ctx.fillText("Ankit Kaushik Sharma", TW / 2, TH / 2 - 30);
+        ctx.font = "italic 500 64px Newsreader,serif";
+        ctx.fillText("Portfolio", TW / 2, TH / 2 + 52);
+        ctx.textAlign = "left";
+      }
+      roundCorners(ctx, 12, 30);
+      return c;
+    }
+    var isCover = page.kind === "closing";
+    var g = ctx.createLinearGradient(0, 0, TW, TH);
+    if (isCover){ g.addColorStop(0, "#3d2312"); g.addColorStop(.52, "#281608"); g.addColorStop(1, "#150a03"); }
+    else { g.addColorStop(0, "#fbf6ea"); g.addColorStop(.55, "#f6edd9"); g.addColorStop(1, "#ecdcc0"); }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, TW, TH);
+    paperTexture(ctx, isCover);
+    if (!isCover){ /* aged paper: warm edges + a few foxing spots */
+      var vg = ctx.createRadialGradient(TW / 2, TH / 2, TH * .32, TW / 2, TH / 2, TH * .8);
+      vg.addColorStop(0, "rgba(140,95,40,0)"); vg.addColorStop(1, "rgba(140,95,40,.14)");
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, TW, TH);
+      for (var fx2 = 0; fx2 < 22; fx2++){
+        ctx.fillStyle = "rgba(150,95,40," + (.05 + Math.random() * .06).toFixed(3) + ")";
+        ctx.beginPath(); ctx.arc(Math.random() * TW, Math.random() * TH, 1 + Math.random() * 3.2, 0, 6.283); ctx.fill();
+      }
+    }
+    /* page-edge lines on the fore-edge */
+    ctx.fillStyle = isCover ? "rgba(0,0,0,.28)" : "rgba(146,110,72,.30)";
+    for (var e = 0; e < 7; e++){
+      if (side === "front") ctx.fillRect(TW - 3 - e * 3, 0, 1.2, TH);
+      else ctx.fillRect(2 + e * 3, 0, 1.2, TH);
+    }
+    var pad = 74;
+    ctx.textBaseline = "alphabetic";
+    if (page.kind === "closing"){
+      leatherTexture(ctx);
+      ctx.textAlign = "center";
+      ctx.font = "600 23px 'JetBrains Mono',monospace";
+      embossText(ctx, "E N D   O F   V O L U M E   0 1", TW / 2, 300);
+      ctx.fillStyle = "#f4ead4"; ctx.font = "600 80px Manrope,sans-serif";
+      ctx.fillText("The next page", TW / 2, 432);
+      ctx.font = "italic 500 80px Newsreader,serif";
+      ctx.fillText("is being built.", TW / 2, 532);
+      ctx.fillStyle = "#b07f3a"; ctx.fillRect(TW / 2 - 46, 584, 92, 4);
+      ctx.fillStyle = "rgba(244,234,212,.82)"; ctx.font = "400 31px Manrope,sans-serif";
+      ctx.fillText("New builds ship often. Reach me at", TW / 2, 672);
+      ctx.fillStyle = "#f0c084"; ctx.font = "600 33px Manrope,sans-serif";
+      ctx.fillText("kaushikankit496@gmail.com", TW / 2, 738);
+      var ew = ctx.measureText("kaushikankit496@gmail.com").width;
+      ctx.fillStyle = "rgba(224,170,110,.75)"; ctx.fillRect(TW / 2 - ew / 2, 752, ew, 2);
+      ctx.fillStyle = "#f0c084"; ctx.font = "600 33px Manrope,sans-serif";
+      ctx.fillText("LinkedIn ↗", TW / 2, 822);
+      var lw = ctx.measureText("LinkedIn ↗").width;
+      ctx.fillStyle = "rgba(224,170,110,.75)"; ctx.fillRect(TW / 2 - lw / 2, 836, lw, 2);
+      ctx.font = "600 22px 'JetBrains Mono',monospace";
+      embossText(ctx, "ANKIT KAUSHIK SHARMA · 2026", TW / 2, TH - 92);
+      ctx.textAlign = "left";
+    } else {
+      /* clean cream page — minimal, lots of air */
+      ctx.font = "600 23px 'JetBrains Mono',monospace";
+      try { ctx.letterSpacing = "3px"; } catch(e){}
+      ctx.fillStyle = "#8a4a16"; ctx.fillText(page.idx, pad, 96);
+      ctx.fillStyle = "#7d6750";
+      ctx.fillText("•  " + page.cat.toUpperCase() + ", 2026", pad + 52, 96);
+      try { ctx.letterSpacing = "0px"; } catch(e){}
+      ctx.strokeStyle = "rgba(138,74,22,.32)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad, 120); ctx.lineTo(TW - pad, 120); ctx.stroke();
+      /* his real project photo, large and clear */
+      var px = pad, py = 142, pw2 = TW - pad * 2, ph2 = 383;
+      ctx.save();
+      ctx.shadowColor = "rgba(74,38,24,.26)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = "#fffaf0"; ctx.fillRect(px - 8, py - 8, pw2 + 16, ph2 + 16);
+      ctx.restore();
+      ctx.save(); rr(ctx, px, py, pw2, ph2, 10); ctx.clip();
+      ctx.fillStyle = "#171114"; ctx.fillRect(px, py, pw2, ph2);
+      if (photo && photo.naturalWidth){
+        var sc2 = Math.max(pw2 / photo.naturalWidth, ph2 / photo.naturalHeight);
+        var dw2 = photo.naturalWidth * sc2, dh2 = photo.naturalHeight * sc2;
+        ctx.drawImage(photo, px + (pw2 - dw2) / 2, py + (ph2 - dh2) / 2, dw2, dh2);
+      }
+      ctx.restore();
+      ctx.strokeStyle = "rgba(147,81,31,.30)"; rr(ctx, px - 8, py - 8, pw2 + 16, ph2 + 16, 8); ctx.stroke();
+      ctx.fillStyle = "#20140d"; ctx.font = "700 70px Manrope,sans-serif";
+      ctx.fillText(page.title, pad - 2, 642);
+      ctx.fillStyle = "#54402f"; ctx.font = "400 30px Manrope,sans-serif";
+      var endY = wrap(ctx, page.desc, pad, 708, TW - pad * 2, 46);
+      var tx = pad, ty = Math.max(endY + 54, 958);
+      ctx.font = "600 21px 'JetBrains Mono',monospace";
+      page.tags.forEach(function(tag){
+        var label = tag.toUpperCase(), w = ctx.measureText(label).width + 36;
+        if (tx + w > TW - pad){ tx = pad; ty += 56; }
+        ctx.fillStyle = "rgba(255,252,244,.65)"; rr(ctx, tx, ty - 32, w, 44, 22); ctx.fill();
+        ctx.strokeStyle = "#bfa075"; ctx.lineWidth = 1.5; rr(ctx, tx, ty - 32, w, 44, 22); ctx.stroke();
+        ctx.fillStyle = "#63503c"; ctx.fillText(label, tx + 18, ty - 3);
+        tx += w + 14;
+      });
+      /* printed live line — "Live" is a plain label; only the URL beside
+         it is clickable, via the overlay anchor positioned over it */
+      ctx.strokeStyle = "#c9b48d"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad, TH - 148); ctx.lineTo(TW - pad, TH - 148); ctx.stroke();
+      ctx.beginPath(); ctx.arc(pad + 7, TH - 104, 7, 0, Math.PI * 2);
+      ctx.fillStyle = page.live ? "#2f7d4f" : "#97826a"; ctx.fill();
+      ctx.font = "600 25px 'JetBrains Mono',monospace"; ctx.fillStyle = page.live ? "#2f7d4f" : "#7a6552";
+      ctx.fillText(page.live ? "LIVE" : "BUILT", pad + 30, TH - 96);
+      /* the URL is the one clickable thing on the page, so it alone
+         wears link teal on a soft pill with a real underline */
+      ctx.textAlign = "right";
+      if (page.live){
+        var urlText = page.live + " ↗";
+        ctx.font = "700 24px 'JetBrains Mono',monospace";
+        var urlW = ctx.measureText(urlText).width;
+        ctx.fillStyle = "rgba(14,107,122,.12)";
+        rr(ctx, TW - pad - urlW - 34, TH - 132, urlW + 34, 52, 26); ctx.fill();
+        ctx.strokeStyle = "rgba(14,107,122,.38)"; ctx.lineWidth = 1.5;
+        rr(ctx, TW - pad - urlW - 34, TH - 132, urlW + 34, 52, 26); ctx.stroke();
+        ctx.fillStyle = "#0e6b7a";
+        ctx.fillText(urlText, TW - pad - 17, TH - 97);
+        ctx.fillStyle = "rgba(14,107,122,.65)";
+        ctx.fillRect(TW - pad - 17 - urlW, TH - 88, urlW, 2.5);
+      } else {
+        ctx.fillStyle = "#7a6552"; ctx.font = "400 23px 'JetBrains Mono',monospace";
+        ctx.fillText("Hardware demo", TW - pad, TH - 96);
+      }
+      ctx.fillStyle = "#97826a"; ctx.font = "600 22px 'JetBrains Mono',monospace";
+      if (side === "front") ctx.fillText("— " + page.idx + " —", TW - pad, TH - 48);
+      else { ctx.textAlign = "left"; ctx.fillText("— " + page.idx + " —", pad, TH - 48); }
+      ctx.textAlign = "left";
+    }
+    /* gutter last, over everything: deep fold shadow melting into a
+       paper-bend highlight, so the spread curves into the spine */
+    var sg = side === "front" ? ctx.createLinearGradient(0, 0, 128, 0) : ctx.createLinearGradient(TW, 0, TW - 128, 0);
+    sg.addColorStop(0, isCover ? "rgba(0,0,0,.48)" : "rgba(43,26,14,.44)");
+    sg.addColorStop(.16, isCover ? "rgba(0,0,0,.26)" : "rgba(43,26,14,.22)");
+    sg.addColorStop(.42, "rgba(255,252,242,.16)");
+    sg.addColorStop(.72, "rgba(74,38,24,.05)");
+    sg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, TW, TH);
+    var eg = side === "front" ? ctx.createLinearGradient(TW - 30, 0, TW, 0) : ctx.createLinearGradient(30, 0, 0, 0);
+    eg.addColorStop(0, "rgba(0,0,0,0)"); eg.addColorStop(1, isCover ? "rgba(0,0,0,.42)" : "rgba(74,38,24,.22)");
+    ctx.fillStyle = eg; ctx.fillRect(0, 0, TW, TH);
+    roundCorners(ctx, 14);
+    return c;
+  }
+  function texURL(c, q){
+    return new Promise(function(res){
+      var fb = function(){ res(c.toDataURL("image/webp", q)); };
+      try { c.toBlob(function(b){ res(b ? URL.createObjectURL(b) : c.toDataURL("image/webp", q)); }, "image/webp", q); } catch(e){ fb(); }
+    });
+  }
+  function makeTextures(){
+    return Promise.all(PAGES.map(function(pg, i){
+      return texURL(drawPage(pg, i % 2 === 0 ? "front" : "back", pg.img ? photos[pg.img] : null), pg.kind === "cover" ? .86 : .82);
+    }));
+  }
+
+  /* ---------- build sheets from strips ---------- */
+  var sheetEls = [], stripEls = [];
+  var ribbonEl, flipHalf = [false, false, false];
+  var boardL, boardR, stackL, stackR, foreL, foreR, bedgeL, bedgeR, curlL, curlR, spineEl;
+  function buildDom(textures){
+    bookEl.innerHTML = "";
+    boardL = document.createElement("div"); boardL.className = "book-board left";
+    boardR = document.createElement("div"); boardR.className = "book-board right";
+    stackL = document.createElement("div"); stackL.className = "book-stack left";
+    stackR = document.createElement("div"); stackR.className = "book-stack right";
+    foreL = document.createElement("div"); foreL.className = "book-foreedge flip";
+    curlL = document.createElement("div"); curlL.className = "curl-shadow left";
+    curlR = document.createElement("div"); curlR.className = "curl-shadow right";
+    foreR = document.createElement("div"); foreR.className = "book-foreedge";
+    bedgeL = document.createElement("div"); bedgeL.className = "book-bedge";
+    bedgeR = document.createElement("div"); bedgeR.className = "book-bedge";
+    bookEl.appendChild(boardL); bookEl.appendChild(boardR);
+    bookEl.appendChild(stackL); bookEl.appendChild(stackR);
+    bookEl.appendChild(foreL); bookEl.appendChild(foreR);
+    bookEl.appendChild(bedgeL); bookEl.appendChild(bedgeR);
+    bookEl.appendChild(curlL); bookEl.appendChild(curlR);
+    ribbonEl = document.createElement("div"); ribbonEl.className = "book-ribbon"; bookEl.appendChild(ribbonEl);
+    sheetEls = []; stripEls = [];
+    for (var sIdx = 0; sIdx < SHEETS; sIdx++){
+      var sheet = document.createElement("div"); sheet.className = "sheet";
+      var strips = [];
+      for (var i = 0; i < STRIPS; i++){
+        var strip = document.createElement("div"); strip.className = "strip";
+        var f = document.createElement("div"); f.className = "face front";
+        f.style.backgroundImage = "url(" + textures[sIdx * 2] + ")";
+        var b = document.createElement("div"); b.className = "face back";
+        b.style.backgroundImage = "url(" + textures[sIdx * 2 + 1] + ")";
+        /* the cover and project photos as real <img> slices inside every
+           strip, so every photo renders even if a canvas texture ever
+           fails, is still being drawn, or paints without its photo */
+        [f, b].forEach(function(face, fi){
+          var pg = PAGES[sIdx * 2 + fi];
+          if (!pg.img) return;
+          var im = document.createElement("img");
+          im.className = "strip-photo"; im.src = pg.img; im.alt = "";
+          im.draggable = false; im.decoding = "async";
+          if (pg.kind === "cover"){ im.loading = "eager"; im.fetchPriority = "high"; }
+          face.appendChild(im);
+          if (pg.kind === "cover"){
+            var shd = document.createElement("div"); shd.className = "strip-shade";
+            face.appendChild(shd);
+          }
+        });
+        strip.appendChild(f); strip.appendChild(b);
+        sheet.appendChild(strip); strips.push(strip);
+      }
+      bookEl.appendChild(sheet);
+      sheetEls.push(sheet); stripEls.push(strips);
+    }
+    spineEl = document.createElement("div"); spineEl.className = "book-spine";
+    bookEl.appendChild(spineEl);
+  }
+
+  /* ---------- layout + curl geometry ---------- */
+  var pw = 420, ph = 578, viewOffset = 0, narrow = false;
+  var flip = [0, 0, 0]; /* per-sheet progress 0 = right, 1 = left */
+  var tiltX = 0, tiltY = 0, tiltTX = 0, tiltTY = 0;
+  if (fine) stage.addEventListener("pointermove", function(e){
+    var r = stage.getBoundingClientRect();
+    tiltTY = ((e.clientX - r.left) / Math.max(1, r.width) - .5) * 7;
+    tiltTX = -((e.clientY - r.top) / Math.max(1, r.height) - .5) * 5;
+    (stage.parentNode || stage).style.setProperty("--glow-x", (tiltTY * 7).toFixed(1) + "px");
+    (stage.parentNode || stage).style.setProperty("--glow-y", (-tiltTX * 7).toFixed(1) + "px");
+  }, { passive:true });
+  if (fine) stage.addEventListener("pointerleave", function(){ tiltTX = 0; tiltTY = 0; var bp = stage.parentNode || stage; bp.style.setProperty("--glow-x","0px"); bp.style.setProperty("--glow-y","0px"); });
+  (function tiltLoop(){
+    var dx = tiltTX - tiltX, dy = tiltTY - tiltY;
+    if (Math.abs(dx) > .01 || Math.abs(dy) > .01){
+      tiltX += dx * .07; tiltY += dy * .07;
+      if (sheetEls.length) render();
+    }
+    requestAnimationFrame(tiltLoop);
+  })();
+  function layout(){
+    var stageW = stage.clientWidth || window.innerWidth;
+    narrow = stageW < 640;
+    var fitH = Math.max(360, window.innerHeight - (narrow ? 390 : 330));
+    if (narrow) pw = Math.min(stageW * 0.82, 430, fitH / (4 / 3));
+    else pw = Math.min(stageW * 0.45, 520, fitH / (4 / 3));
+    ph = pw * (TH / TW);
+    stage.style.height = (ph + 64) + "px";
+    bookEl.style.width = (pw * 2) + "px";
+    bookEl.style.height = ph + "px";
+    /* page-block thickness scales with the book, like the mockup:
+       a thick tan fore-edge, a thinner bottom edge, and the dark
+       back board peeking a few px beyond both */
+    var edgeW = Math.round(Math.max(15, Math.min(27, pw * .058)));
+    var bedgeH = Math.round(edgeW * .66);
+    [boardL, boardR].forEach(function(b){
+      if (!b) return;
+      b.style.width = (pw + edgeW + 2) + "px";
+      b.style.height = (ph + bedgeH + 6) + "px";
+      b.style.top = "-4px";
+    });
+    [stackL, stackR].forEach(function(b){ if (b) b.style.width = (pw - 4) + "px"; });
+    if (foreR){ foreR.style.width = edgeW + "px"; foreR.style.left = (pw * 2 - 3) + "px"; }
+    if (foreL){ foreL.style.width = edgeW + "px"; foreL.style.left = (-(edgeW - 3)) + "px"; }
+    if (bedgeR){ bedgeR.style.height = bedgeH + "px"; bedgeR.style.left = (pw + 4) + "px"; bedgeR.style.top = (ph - 3) + "px"; bedgeR.style.width = (pw - 8) + "px"; }
+    if (bedgeL){ bedgeL.style.height = bedgeH + "px"; bedgeL.style.left = "4px"; bedgeL.style.top = (ph - 3) + "px"; bedgeL.style.width = (pw - 8) + "px"; }
+    if (curlR){ curlR.style.width = (pw * .72) + "px"; }
+    if (curlL){ curlL.style.width = (pw * .72) + "px"; }
+    sheetEls.forEach(function(sheet, sIdx){
+      sheet.style.width = pw + "px"; sheet.style.height = ph + "px";
+      var seg = pw / STRIPS;
+      stripEls[sIdx].forEach(function(strip, i){
+        strip.style.left = "0px";
+        strip.style.width = (seg + 1.2) + "px";
+        var f = strip.children[0], b = strip.children[1];
+        f.style.backgroundSize = pw + "px " + ph + "px";
+        f.style.backgroundPosition = (-i * seg) + "px 0px";
+        b.style.backgroundSize = pw + "px " + ph + "px";
+        b.style.backgroundPosition = (-(pw - (i + 1) * seg)) + "px 0px";
+        /* photo rect in texture space (900x1200): projects x74 y142 w752 h383 */
+        var kx = pw / TW, ky = ph / TH;
+        [f, b].forEach(function(face, fi){
+          var im = face.querySelector(".strip-photo");
+          if (!im) return;
+          var pg = PAGES[sIdx * 2 + fi];
+          var R = pg.kind === "cover" ? [0, 0, TW, TH] : [74, 142, 752, 383];
+          im.style.objectFit = pg.kind === "cover" ? "fill" : "cover";
+          im.style.width = (R[2] * kx) + "px";
+          im.style.height = (R[3] * ky) + "px";
+          im.style.top = (R[1] * ky) + "px";
+          im.style.left = ((fi === 0 ? -i * seg : -(pw - (i + 1) * seg)) + R[0] * kx) + "px";
+          var shd2 = face.querySelector(".strip-shade");
+          if (shd2){ shd2.style.width = pw + "px"; shd2.style.left = (-i * seg) + "px"; }
+        });
+      });
+    });
+    if (typeof sizeBurn === "function") sizeBurn();
+    render();
+  }
+  function render(){
+    bookEl.style.transform = "translate(-50%,-50%) translate3d(" + (viewOffset + tiltY * 1.4).toFixed(1) + "px," + (-tiltX * 1.4).toFixed(1) + "px,0) rotateX(" + (8 + tiltX).toFixed(2) + "deg) rotateY(" + tiltY.toFixed(2) + "deg)";
+    var t0 = flip[0]; /* cover lifts straight away as you scroll */
+    /* closed book shows only its cover — no empty board beside it */
+    /* no blank page behind the cover: the left board/stack stay
+       invisible while the cover is turning and only appear under the
+       landed first page; likewise the right board leaves as the last
+       sheet turns into the closing page */
+    var leftVis = Math.max(0, Math.min(1, (t0 - .84) / .16));
+    var rvRaw = 1 - Math.min(flip[0], flip[1], flip[2]);
+    var rightVis = Math.max(0, Math.min(1, (rvRaw - .18) / .62)) *
+                   (1 - Math.max(0, Math.min(1, (flip[2] - .08) / .5)));
+    leftVis = leftVis * leftVis * (3 - 2 * leftVis);
+    rightVis = rightVis * rightVis * (3 - 2 * rightVis);
+    if (boardL) boardL.style.opacity = leftVis;
+    if (stackL) stackL.style.opacity = leftVis;
+    if (boardR) boardR.style.opacity = rightVis;
+    if (stackR) stackR.style.opacity = rightVis;
+    if (foreL) foreL.style.opacity = leftVis;
+    if (bedgeL) bedgeL.style.opacity = leftVis;
+    if (foreR) foreR.style.opacity = rightVis;
+    if (bedgeR) bedgeR.style.opacity = rightVis;
+    /* the centre fold shading belongs to an open spread only — on the
+       closed book it would sit on the cover's left edge and eat the
+       side groove, so it fades in only once the cover has lifted */
+    if (spineEl){
+      var sp = Math.max(0, Math.min(1, (t0 - .55) / .4));
+      spineEl.style.opacity = (sp * sp * (3 - 2 * sp)).toFixed(3);
+    }
+    for (var sIdx = 0; sIdx < SHEETS; sIdx++){
+      var t = sIdx === 0 ? t0 : flip[sIdx];
+      var a = t * Math.PI;
+      var curl = Math.sin(a) * 0.92; /* outer edge lags -> paper curl */
+      var seg = pw / STRIPS;
+      var x = 0, z = 0;
+      var baseZ = (SHEETS - sIdx) * 1.6 + ((sIdx + 1) * 1.6 - (SHEETS - sIdx) * 1.6) * t + Math.sin(Math.PI * t) * 22; /* continuous depth — the sheet lifts and settles, never pops */
+      sheetEls[sIdx].style.transform = "translateZ(" + baseZ + "px)";
+      for (var i = 0; i < STRIPS; i++){
+        var u = (i + 0.5) / STRIPS;
+        var ang = a - curl * Math.pow(u, 1.25);
+        var strip = stripEls[sIdx][i];
+        strip.style.transform = "translate3d(" + x.toFixed(2) + "px,0," + z.toFixed(2) + "px) rotateY(" + (-ang * 180 / Math.PI).toFixed(2) + "deg)";
+        var lift = Math.sin(Math.PI * t);
+        var edgeHi = lift * Math.max(0, u - .86) / .14; /* bright fore-edge while turning */
+        var curlBand = lift * Math.exp(-Math.pow(u - .60, 2) / .018); /* shadow in the curl */
+        var shade = 1.04 - Math.sin(a) * (0.16 + 0.38 * u) - Math.max(0, Math.sin(ang)) * 0.10 + Math.cos(ang) * 0.03
+                  + edgeHi * .24 - curlBand * .16;
+        /* shade the faces, never the strip: filter on the strip would
+           flatten its preserve-3d and break backface-visibility */
+        var edgeWarm = (t > 0 && t < 1) ? Math.sin(Math.PI * t) * Math.max(0, u - .84) / .16 : 0;
+        var bf = "brightness(" + Math.max(.55, shade - edgeWarm * .10).toFixed(2) + ")" +
+                 (edgeWarm > .02 ? " sepia(" + (edgeWarm * .28).toFixed(2) + ")" : "");
+        if (strip._bf !== bf){ strip._bf = bf;
+          strip.children[0].style.filter = bf;
+          strip.children[1].style.filter = bf; }
+        x += Math.cos(ang) * seg;
+        z += Math.sin(ang) * seg;
+      }
+    }
+    /* cast curl shadow onto the exposed next page peeking behind */
+    var cast = 0, castSide = 1;
+    for (var ci = 0; ci < SHEETS; ci++){
+      var ct = flip[ci];
+      if (ci === 0 && ct >= .5) continue; /* cover opening: nothing on the left to shadow */
+      if (ci === SHEETS - 1 && ct < .5) continue; /* closing: nothing on the right */
+      if (ct > .02 && ct < .98){ var cs = Math.sin(Math.PI * ct); if (cs > cast){ cast = cs; castSide = ct < .5 ? 1 : -1; } }
+    }
+    if (curlR){ curlR.style.opacity = castSide > 0 ? (cast * .8).toFixed(3) : 0;
+      curlR.style.transform = "translateZ(30px) scaleX(" + (.3 + .7 * cast).toFixed(3) + ")"; curlR.style.transformOrigin = "0 50%"; }
+    if (curlL){ curlL.style.opacity = castSide < 0 ? (cast * .8).toFixed(3) : 0;
+      curlL.style.transform = "translateZ(30px) scaleX(" + (.3 + .7 * cast).toFixed(3) + ")"; curlL.style.transformOrigin = "100% 50%"; }
+  }
+  /* ---------- navigation: scrolling turns the pages ----------
+     The works section pins; scroll progress scrubs every sheet flip
+     continuously, like reading. Prev/Next scroll to the matching
+     spread. After the closing page the pin releases. */
+  var stop = 0;
+  var trackEl = null, worksEl = null, scrollLen = 2800, bookProg = 0, bookTarget = 0;
+  var burnLen = 1500, burnProg = 0, burnTarget = 0, burnShown = -1, lastMaskC = -1;
+  var burnCanvas = document.getElementById("burnCanvas");
+  var burnCtx = burnCanvas ? burnCanvas.getContext("2d") : null;
+  var burnOX = 0, burnOY = 0, burnW = 0, burnH = 0;
+  var fireCanvas = document.getElementById("fireCanvas");
+  var fireCtx = fireCanvas ? fireCanvas.getContext("2d") : null;
+  var ash = [], maskCanvas = document.createElement("canvas");
+  var fireOX = 0, fireOY = 0, fireW = 0, fireH = 0;
+  var holeSprite = document.createElement("canvas");
+  holeSprite.width = holeSprite.height = 96;
+  (function(){
+    var hctx = holeSprite.getContext("2d");
+    var hg = hctx.createRadialGradient(48, 48, 2, 48, 48, 48);
+    hg.addColorStop(0, "rgba(255,255,255,1)");
+    hg.addColorStop(.55, "rgba(255,255,255,.72)");
+    hg.addColorStop(1, "rgba(255,255,255,0)");
+    hctx.fillStyle = hg; hctx.fillRect(0, 0, 96, 96);
+  })();
+  maskCanvas.width = 640; maskCanvas.height = 440;
+  var ovEls = {};
+  document.querySelectorAll(".ov-link").forEach(function(a){ ovEls[a.dataset.ov] = a; });
+  function maxStop(){ return narrow ? 5 : 3; }
+  var LABELS = ["Cover", "01 — 02 · VAJRA GP / Dawai Bolti Hai", "03 — 04 · SkillSwap / Radar", "Closing page"];
+  var LABELS_N = ["Cover", "01 · VAJRA GP", "02 · Dawai Bolti Hai", "03 · SkillSwap", "04 · Ultrasonic Radar", "Closing page"];
+  function paintControls(){
+    if (ind) ind.textContent = (narrow ? LABELS_N : LABELS)[Math.min(stop, maxStop())];
+    if (prevBtn) prevBtn.disabled = stop <= 0;
+    if (nextBtn) nextBtn.disabled = stop >= maxStop();
+  }
+  /* keyframes: flip state + focus offset at each stop */
+  function keyframe(st){
+    if (!narrow) return { f:[st > 0 ? 1 : 0, st > 1 ? 1 : 0, st > 2 ? 1 : 0], off:(st === 0 ? -pw / 2 : st === 3 ? pw / 2 : 0) };
+    var sheets = [0, 1, 1, 2, 2, 3][st];
+    return { f:[sheets > 0 ? 1 : 0, sheets > 1 ? 1 : 0, sheets > 2 ? 1 : 0],
+             off:(st % 2 === 0 ? -1 : 1) * pw / 2 };
+  }
+  function applyProgress(p){
+    var stops = maxStop();
+    var x = Math.max(0, Math.min(1, p)) * stops;
+    var a = Math.min(stops - 1, Math.floor(x));
+    var t = x - a;
+    /* ease each turn a little so pages lift, curl and settle */
+    var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    var ka = keyframe(a), kb = keyframe(a + 1);
+    for (var i = 0; i < SHEETS; i++) flip[i] = ka.f[i] + (kb.f[i] - ka.f[i]) * e;
+    for (var q = 0; q < SHEETS; q++){ /* paper sound each time a sheet passes the half-way point */
+      var hf = flip[q] > .5;
+      if (hf !== flipHalf[q]){ flipHalf[q] = hf; if (q === 0) Snd.open(hf); Snd.flip(); }
+    }
+    if (ribbonEl) ribbonEl.style.opacity = flip[0] > .6 ? 1 : 0;
+    viewOffset = ka.off + (kb.off - ka.off) * e;
+    stop = Math.round(x);
+    paintControls();
+    render();
+    paintOverlays();
+  }
+  /* clickable URLs inside the pages: "Live" stays a plain label, only the
+     URL beside it (and email/LinkedIn on the closing page) is a link.
+     Anchors sit over the printed text and show only on a settled spread. */
+  function paintOverlays(){
+    var stageW = stage.clientWidth || window.innerWidth;
+    var stageH = ph + 64;
+    var settled = Math.abs(bookProg * maxStop() - stop) < .16 && burnProg < .03;
+    var leftX = stageW / 2 + viewOffset - pw;
+    var rightX = stageW / 2 + viewOffset;
+    var pageY = stageH / 2 - ph / 2;
+    function place(el, x, y, w, h, show){
+      if (!el) return;
+      el.style.display = show && settled ? "block" : "none";
+      if (!show) return;
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.style.width = w + "px"; el.style.height = h + "px";
+    }
+    var urlY = pageY + ph * .878, urlH = ph * .062;
+    place(ovEls.vajra, leftX + pw * .50, urlY, pw * .46, urlH, stop === 1);
+    place(ovEls.dawai, rightX + pw * .50, urlY, pw * .46, urlH, stop === (narrow ? 2 : 1));
+    place(ovEls.skillswap, leftX + pw * .50, urlY, pw * .46, urlH, stop === (narrow ? 3 : 2));
+    var closing = stop === maxStop();
+    place(ovEls.email, leftX + pw * .14, pageY + ph * .578, pw * .72, ph * .055, closing);
+    place(ovEls.linkedin, leftX + pw * .30, pageY + ph * .648, pw * .40, ph * .055, closing);
+  }
+  /* ---------- smouldering page edge ----------
+     Very subtle, like real paper just catching: a thin broken ember
+     hairline exactly on the turning page's outer edge, a narrow
+     charcoal gradient a few pixels into the paper, and a few tiny
+     sparks. Nothing on settled pages, nothing over the content.
+     Pure function of flip progress plus flicker time, so it scrubs
+     both ways with the scroll. */
+  var emberSeed = [];
+  (function(){
+    var rnd = seedRand(1357911);
+    for (var i = 0; i < 22; i++) emberSeed.push({
+      y: rnd(), life: rnd(), speed: .10 + rnd() * .16,
+      drift: (rnd() - .5) * 26, rise: 16 + rnd() * 42,
+      size: .6 + rnd() * .9, ash: rnd() < .35, ph: rnd() * Math.PI * 2
+    });
+  })();
+  function sizeBurn(){
+    if (!burnCanvas) return;
+    var stageW = stage.clientWidth || window.innerWidth;
+    var stageH = ph + 64;
+    burnW = Math.round(stageW * 1.56);
+    burnH = Math.round(stageH * 1.68);
+    burnOX = stageW * .28;
+    burnOY = stageH * .34;
+    var dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1 : (narrow ? 1.15 : 1.25));
+    burnCanvas.width = Math.round(burnW * dpr);
+    burnCanvas.height = Math.round(burnH * dpr);
+    if (burnCtx) burnCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function fbm(y, seed){
+    return Math.sin(y * .045 + seed) * .5 + Math.sin(y * .113 + seed * 2.7) * .3 +
+           Math.sin(y * .237 + seed * 5.1) * .2;
+  }
+  function drawBurn(now){
+    if (!burnCtx) return;
+    burnCtx.clearRect(0, 0, burnW, burnH);
+    if (burnProg > .02) return;
+    var stageW = stage.clientWidth || window.innerWidth;
+    var stageH = ph + 64;
+    var cx = stageW / 2 + viewOffset;
+    var cy = stageH / 2;
+    var time = now / 1000;
+    for (var sIdx = 0; sIdx < SHEETS; sIdx++){
+      var t = flip[sIdx];
+      if (t <= .02 || t >= .98) continue; /* only while a page is turning */
+      var intensity = Math.pow(Math.sin(Math.PI * t), .75);
+      /* outer edge of the turning sheet: integrate the same curl arc the
+         strips use, then project it (perspective + the book's rotateX)
+         so the hairline sits exactly on the visible page edge */
+      var a = t * Math.PI, curl = Math.sin(a) * .92, seg = pw / STRIPS;
+      var xEnd = 0, zEnd = 0;
+      for (var i = 0; i < STRIPS; i++){
+        var u = (i + .5) / STRIPS;
+        var ang = a - curl * Math.pow(u, 1.25);
+        xEnd += Math.cos(ang) * seg;
+        zEnd += Math.sin(ang) * seg;
+      }
+      var scale = 1900 / Math.max(900, 1900 - zEnd);
+      var ex = burnOX + cx + xEnd * scale;
+      var halfH = (ph / 2) * Math.cos((8 + tiltX) * Math.PI / 180) * scale;
+      var ey0 = cy - halfH, ey1 = cy + halfH;
+      var sign = t < .5 ? -1 : 1; /* charcoal fades into the page */
+      var seed = sIdx * 17.3 + 4;
+      var y, rag;
+      /* narrow charcoal gradient, a few pixels, ragged by a hair */
+      var bandW = 9 * intensity + 2;
+      burnCtx.beginPath();
+      for (y = ey0; y <= ey1; y += 9){
+        rag = fbm(y, seed) * 1.6 * intensity;
+        if (y === ey0) burnCtx.moveTo(ex + rag, burnOY + y);
+        else burnCtx.lineTo(ex + rag, burnOY + y);
+      }
+      for (y = ey1; y >= ey0; y -= 9){
+        rag = fbm(y, seed) * 1.6 * intensity;
+        burnCtx.lineTo(ex + rag + sign * bandW * (0.75 + 0.25 * fbm(y, seed + 9)), burnOY + y);
+      }
+      burnCtx.closePath();
+      var bandGrad = burnCtx.createLinearGradient(ex, 0, ex + sign * bandW, 0);
+      bandGrad.addColorStop(0, "rgba(22,13,7," + (.40 * intensity).toFixed(3) + ")");
+      bandGrad.addColorStop(.55, "rgba(46,28,14," + (.16 * intensity).toFixed(3) + ")");
+      bandGrad.addColorStop(1, "rgba(60,36,16,0)");
+      burnCtx.fillStyle = bandGrad;
+      burnCtx.fill();
+      /* thin broken ember hairline on the edge itself: short segments
+         whose glow comes and goes along the edge, like a smoulder */
+      burnCtx.lineCap = "round";
+      for (y = ey0; y < ey1; y += 13){
+        var y2 = Math.min(ey1, y + 13);
+        var glow = .25 + .75 * Math.max(0, fbm(y * .9, seed + 31) * .5 + .5);
+        var flick = .82 + .18 * Math.sin(time * 7 + y * .11 + seed);
+        var r1 = fbm(y, seed) * 1.6 * intensity;
+        var r2 = fbm(y2, seed) * 1.6 * intensity;
+        burnCtx.beginPath();
+        burnCtx.moveTo(ex + r1, burnOY + y);
+        burnCtx.lineTo(ex + r2, burnOY + y2);
+        burnCtx.strokeStyle = "rgba(255,122,34," + (.16 * intensity * glow * flick).toFixed(3) + ")";
+        burnCtx.lineWidth = 2.4;
+        burnCtx.stroke();
+        burnCtx.beginPath();
+        burnCtx.moveTo(ex + r1, burnOY + y);
+        burnCtx.lineTo(ex + r2, burnOY + y2);
+        burnCtx.strokeStyle = "rgba(255,196,102," + (.68 * intensity * glow * flick).toFixed(3) + ")";
+        burnCtx.lineWidth = 1;
+        burnCtx.stroke();
+      }
+      /* a few tiny sparks lifting just off the edge */
+      emberSeed.forEach(function(em){
+        var life = (time * em.speed + em.life) % 1;
+        var ey = ey0 + em.y * (ey1 - ey0);
+        var exx = ex + fbm(ey, seed) * 1.6 * intensity
+                + em.drift * life + Math.sin(time * 2 + em.ph) * 3 * life;
+        var eyy = burnOY + ey - em.rise * life * intensity;
+        var alpha = (1 - life) * intensity * (em.ash ? .22 : .5);
+        if (alpha <= .01) return;
+        burnCtx.globalAlpha = alpha;
+        burnCtx.fillStyle = em.ash ? "#9a8d7c" : (life < .35 ? "#ffcf8a" : "#e07a2e");
+        burnCtx.beginPath();
+        burnCtx.arc(exx, eyy, em.size * (1 - life * .5), 0, Math.PI * 2);
+        burnCtx.fill();
+        burnCtx.globalAlpha = 1;
+      });
+    }
+  }
+  /* ---------- the book burns: after the closing page, keeping on
+     scrolling sets the whole book on fire — big flames climb it, it
+     chars black, then turns to ash that falls and drifts away.
+     Scroll back and it reforms. The book's own state (char, erosion,
+     opacity) and every ash particle are pure functions of burn
+     progress, so it scrubs perfectly in both directions; only the
+     flame flicker runs on time. No confetti, no shards. ---------- */
+  function seedRand(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function smooth01(x){ x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  var flameSeeds = [], smokeSeeds = [], sparkSeeds = [];
+  (function(){
+    var rnd = seedRand(24681357), i;
+    for (i = 0; i < 38; i++) flameSeeds.push({
+      u: rnd(), w: .55 + rnd() * .8, h: .35 + rnd() * .85,
+      ph: rnd() * Math.PI * 2, sp: 2.2 + rnd() * 2.8, sway: 10 + rnd() * 26
+    });
+    for (i = 0; i < 44; i++) smokeSeeds.push({
+      u: rnd(), life: rnd(), sp: .045 + rnd() * .07, r: 26 + rnd() * 56,
+      drift: (rnd() - .5) * 110, ph: rnd() * Math.PI * 2
+    });
+    for (i = 0; i < 190; i++) sparkSeeds.push({
+      u: rnd(), life: rnd(), sp: .13 + rnd() * .30, drift: (rnd() - .5) * 140,
+      size: .7 + rnd() * 1.7, ph: rnd() * Math.PI * 2
+    });
+  })();
+  /* soft flame sprites, pre-rendered once: a teardrop with a vertical
+     colour falloff, feathered sides and a bright core near the base.
+     Drawing sprites (instead of building gradients every frame) is
+     both softer-looking and much smoother. */
+  function flameSprite(stops, coreStops){
+    var cv = document.createElement("canvas"); cv.width = 160; cv.height = 320;
+    var g = cv.getContext("2d");
+    var grad = g.createLinearGradient(0, 320, 0, 0);
+    stops.forEach(function(st){ grad.addColorStop(st[0], st[1]); });
+    g.fillStyle = grad;
+    try { g.filter = "blur(7px)"; } catch(e){}
+    g.beginPath();
+    g.moveTo(80, 14);
+    g.bezierCurveTo(112, 96, 140, 176, 138, 246);
+    g.bezierCurveTo(136, 296, 112, 320, 80, 320);
+    g.bezierCurveTo(48, 320, 24, 296, 22, 246);
+    g.bezierCurveTo(20, 176, 48, 96, 80, 14);
+    g.closePath(); g.fill();
+    try { g.filter = "none"; } catch(e){}
+    if (coreStops){
+      var cg = g.createRadialGradient(80, 292, 2, 80, 292, 96);
+      coreStops.forEach(function(st){ cg.addColorStop(st[0], st[1]); });
+      g.save(); g.translate(80, 292); g.scale(1, 1.7); g.translate(-80, -292);
+      g.fillStyle = cg; g.beginPath(); g.arc(80, 292, 96, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    /* feather the sides so tongues melt into each other, no hard edge */
+    g.globalCompositeOperation = "destination-in";
+    var side = g.createLinearGradient(0, 0, 160, 0);
+    side.addColorStop(0, "rgba(0,0,0,0)"); side.addColorStop(.28, "rgba(0,0,0,1)");
+    side.addColorStop(.72, "rgba(0,0,0,1)"); side.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = side; g.fillRect(0, 0, 160, 320);
+    var top = g.createLinearGradient(0, 0, 0, 320);
+    top.addColorStop(0, "rgba(0,0,0,0)"); top.addColorStop(.22, "rgba(0,0,0,1)");
+    top.addColorStop(1, "rgba(0,0,0,1)");
+    g.fillStyle = top; g.fillRect(0, 0, 160, 320);
+    return cv;
+  }
+  var flameSprites = [
+    flameSprite([[0,"rgba(150,22,0,.85)"],[.45,"rgba(214,52,2,.55)"],[.8,"rgba(255,84,6,.22)"],[1,"rgba(255,84,6,0)"]], null),
+    flameSprite([[0,"rgba(232,72,4,.9)"],[.5,"rgba(255,118,16,.62)"],[.85,"rgba(255,150,36,.25)"],[1,"rgba(255,150,36,0)"]],
+                [[0,"rgba(255,170,60,.55)"],[1,"rgba(255,170,60,0)"]]),
+    flameSprite([[0,"rgba(255,150,34,.95)"],[.55,"rgba(255,196,84,.7)"],[.88,"rgba(255,224,150,.3)"],[1,"rgba(255,224,150,0)"]],
+                [[0,"rgba(255,240,200,.55)"],[.45,"rgba(255,216,132,.35)"],[1,"rgba(255,216,132,0)"]])
+  ];
+  function buildAsh(){
+    var stageW = stage.clientWidth || window.innerWidth;
+    var stageH = ph + 64;
+    var cx = stageW / 2, cy = stageH / 2;
+    var rnd = seedRand(987654321);
+    /* ash greys only — char black through pale grey */
+    var palette = ["#4a423a","#665c52","#857a6e","#a2988a","#bfb5a8","#d8d0c4","#e8e1d4"];
+    ash = [];
+    var N = LOW ? 1200 : (narrow ? 1800 : 3600);
+    for (var i = 0; i < N; i++){
+      var u = rnd(), v = rnd();
+      var hx = cx - pw / 2 + u * pw;
+      var hy = cy - ph / 2 + v * ph;
+      /* the fire climbs: the bottom of the book turns to ash first,
+         the top last, edges a breath earlier than the middle */
+      var edge = Math.max(Math.abs(u - .5), Math.abs(v - .5)) * 2;
+      var t = Math.max(.10, Math.min(.92, .16 + (1 - v) * .58 + rnd() * .16 - edge * .05));
+      ash.push({
+        hx:hx, hy:hy, t:t,
+        vx:(rnd() - .5) * 280 + (u - .5) * 170,
+        rise:40 + rnd() * 160, fall:190 + rnd() * 340,
+        size:.5 + rnd() * 1.4,
+        sway:8 + rnd() * 26, ph2:rnd() * Math.PI * 2,
+        col:palette[(rnd() * palette.length) | 0],
+        ember:rnd() < .10
+      });
+    }
+    if (fireCanvas){
+      /* canvas reaches well past the book on every side (see CSS), so
+         flames, smoke and ash never hit a cut edge */
+      fireW = Math.round(stageW * 1.9);
+      fireH = Math.round(stageH * 2.24);
+      fireOX = stageW * .45;
+      fireOY = stageH * .62;
+      var dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1 : (narrow ? 1.15 : 1.25));
+      fireCanvas.width = Math.round(fireW * dpr);
+      fireCanvas.height = Math.round(fireH * dpr);
+      if (fireCtx) fireCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    burnShown = -1;
+  }
+  function burnGate(){ return smooth01((bookProg - .90) / .10); }
+  function applyBookBurn(raw){
+    var c = raw * burnGate(); /* fire only once the closing page is reached, even on a fast scroll */
+    if (Math.abs(c - burnShown) < .0015 && c !== 0 && c !== 1) return;
+    if (burnShown < .03 && c >= .03) Snd.whoosh();
+    if (c > .03 && c < .97 && Math.random() < .05) Snd.pop();
+    burnShown = c;
+    if (c <= 0){
+      lastMaskC = -1;
+      bookEl.style.webkitMaskImage = ""; bookEl.style.maskImage = "";
+      bookEl.style.opacity = ""; bookEl.style.visibility = "";
+      bookEl.style.filter = "";
+    } else {
+      /* char first: the book blackens and loses its colour as the
+         flames take it, well before it starts falling apart */
+      var char = smooth01(c / .55);
+      bookEl.style.filter = "brightness(" + (1 - .62 * char).toFixed(3) +
+        ") contrast(" + (1 + .18 * char).toFixed(3) +
+        ") sepia(" + (.38 * char).toFixed(3) +
+        ") saturate(" + (1 - .78 * char).toFixed(3) + ")";
+      /* then erosion: soft holes open where ash has left the book,
+         climbing from the bottom — feathered, never a hard cut */
+      if (Math.abs(c - lastMaskC) < .018 && c > 0 && c < 1){
+        bookEl.style.opacity = (1 - smooth01((c - .52) / .45) * .985).toFixed(3);
+        drawBookFire(performance.now());
+        return;
+      }
+      lastMaskC = c;
+      var mctx = maskCanvas.getContext("2d");
+      mctx.globalCompositeOperation = "source-over";
+      mctx.clearRect(0, 0, 640, 440);
+      mctx.fillStyle = "#fff"; mctx.fillRect(0, 0, 640, 440);
+      mctx.globalCompositeOperation = "destination-out";
+      var kx = 640 / (pw * 2), ky = 440 / ph;
+      var stageW0 = stage.clientWidth || window.innerWidth;
+      var ox = stageW0 / 2 - pw / 2, oy = (ph + 64) / 2 - ph / 2;
+      for (var i = 0; i < ash.length; i += (narrow ? 3 : 2)){
+        var d = ash[i];
+        if (c <= d.t) continue;
+        var local = Math.min(1, (c - d.t) / Math.max(.05, 1 - d.t));
+        var r = (10 + local * 54) * kx;
+        mctx.globalAlpha = .40 + local * .60;
+        mctx.drawImage(holeSprite, (d.hx - ox) * kx - r, (d.hy - oy) * ky - r, r * 2, r * 2);
+        /* erode the empty right half of the book box too, so no dark
+           slab survives behind the ash */
+        mctx.drawImage(holeSprite, (d.hx - ox) * kx + 320 - r, (d.hy - oy) * ky - r, r * 2, r * 2);
+      }
+      mctx.globalAlpha = 1;
+      var url = "url(" + maskCanvas.toDataURL() + ")";
+      bookEl.style.webkitMaskImage = url; bookEl.style.maskImage = url;
+      bookEl.style.webkitMaskSize = "100% 100%"; bookEl.style.maskSize = "100% 100%";
+      bookEl.style.webkitMaskRepeat = "no-repeat"; bookEl.style.maskRepeat = "no-repeat";
+      /* solid while it burns, then the charred book thins to nothing */
+      bookEl.style.opacity = (1 - smooth01((c - .52) / .45) * .985).toFixed(3);
+      bookEl.style.visibility = c > .985 ? "hidden" : "visible";
+    }
+    /* the room reacts: shadow + controls + heading fade as it goes */
+    var shadow = stage.querySelector(".book-shadow");
+    if (shadow) shadow.style.opacity = (1 - c * .92).toFixed(3);
+    var controls = document.querySelector(".book-controls");
+    if (controls) controls.style.opacity = (1 - c * .88).toFixed(3);
+    var head = document.querySelector(".works-head");
+    if (head) head.style.opacity = (1 - c * .75).toFixed(3);
+    paintOverlays();
+    drawBookFire(performance.now());
+  }
+  function drawBookFire(now){
+    if (!fireCtx) return;
+    fireCtx.clearRect(0, 0, fireW, fireH);
+    var c = burnProg * burnGate();
+    if (c <= .004) return;
+    var stageW = stage.clientWidth || window.innerWidth;
+    var stageH = ph + 64;
+    var bx = fireOX + stageW / 2 - pw / 2, by = fireOY + stageH / 2 - ph / 2;
+    var bw = pw, bh = ph, bottom = by + bh;
+    var time = now / 1000;
+    /* ignition is quick, the fire is biggest while the book chars,
+       and it dies down as only ash is left */
+    var intensity = smooth01(c / .16) * (1 - smooth01((c - .70) / .30) * .88);
+    var flameH = bh * (.20 + .55 * intensity);
+    var i, life, x, y, alpha;
+    fireCtx.save();
+    /* smoke rolling up off the book, behind the flame tips */
+    for (i = 0; i < smokeSeeds.length; i += (narrow ? 2 : 1)){
+      var sm = smokeSeeds[i];
+      life = (time * sm.sp + sm.life) % 1;
+      x = bx + sm.u * bw + sm.drift * life + Math.sin(time * .7 + sm.ph) * 14 * life;
+      y = bottom - flameH * .88 - life * bh * .72;
+      var sr = sm.r * (.55 + life * 1.6);
+      alpha = .24 * intensity * smooth01((intensity - .14) / .45) * (1 - life) * smooth01(life / .18);
+      if (alpha <= .004) continue;
+      var smokeCol = sm.u > .62 ? "118,110,102" : "38,34,31"; /* dark soot + pale ash smoke */
+      var sg = fireCtx.createRadialGradient(x, y, 0, x, y, sr);
+      sg.addColorStop(0, "rgba(" + smokeCol + "," + alpha.toFixed(3) + ")");
+      sg.addColorStop(.6, "rgba(" + smokeCol + "," + (alpha * .45).toFixed(3) + ")");
+      sg.addColorStop(1, "rgba(" + smokeCol + ",0)");
+      fireCtx.fillStyle = sg;
+      fireCtx.beginPath(); fireCtx.arc(x, y, sr, 0, Math.PI * 2); fireCtx.fill();
+    }
+    fireCtx.globalCompositeOperation = "lighter";
+    /* whole-fire flicker, so the light breathes like a real fire */
+    var fireFlick = .9 + .07 * Math.sin(time * 11.3) + .05 * Math.sin(time * 23.7 + 1.7) +
+                    .04 * Math.sin(time * 5.1 + .6);
+    /* heat glow washing the whole book and the dark around it */
+    var glow = fireCtx.createRadialGradient(bx + bw / 2, bottom - bh * .34, 0,
+      bx + bw / 2, bottom - bh * .34, bw * 1.35);
+    glow.addColorStop(0, "rgba(255,122,28," + (.17 * intensity * fireFlick).toFixed(3) + ")");
+    glow.addColorStop(.5, "rgba(255,84,12," + (.09 * intensity * fireFlick).toFixed(3) + ")");
+    glow.addColorStop(1, "rgba(255,84,12,0)");
+    fireCtx.fillStyle = glow;
+    fireCtx.fillRect(bx - bw * .9, bottom - bh * 1.8, bw * 2.8, bh * 2.2);
+    /* hot core glow hugging the base, where the flames are born */
+    var coreGlow = fireCtx.createRadialGradient(bx + bw / 2, bottom - bh * .06, 0,
+      bx + bw / 2, bottom - bh * .06, bw * .72);
+    coreGlow.addColorStop(0, "rgba(255,176,72," + (.16 * intensity * fireFlick).toFixed(3) + ")");
+    coreGlow.addColorStop(1, "rgba(255,120,24,0)");
+    fireCtx.fillStyle = coreGlow;
+    fireCtx.fillRect(bx - bw * .4, bottom - bh * .8, bw * 1.8, bh * .95);
+    /* layered flame tongues from the soft sprites: a tall dark-red
+       back layer, orange mid layer, pale-yellow core. Each tongue
+       leans and stretches on its own multi-sine flicker; outer ones
+       lick up the sides as the burn climbs. Additive blending makes
+       overlaps bloom white-hot, like real fire. */
+    var flameLayers = [
+      { spr:0, w:1.45, h:1.18, a:.30 },
+      { spr:1, w:1.0,  h:1.0,  a:.44 },
+      { spr:2, w:.58,  h:.72,  a:.66 }
+    ];
+    for (i = 0; i < flameSeeds.length; i++){
+      var f = flameSeeds[i];
+      var fx = bx + (f.u * 1.04 - .02) * bw;
+      var side = Math.pow(Math.abs(f.u - .5) * 2, 3);
+      var baseY = bottom + 6 - c * bh * .34 * side;
+      var flick = .84 + .20 * Math.sin(time * f.sp + f.ph) +
+                  .11 * Math.sin(time * f.sp * 2.7 + f.ph * 2.1) +
+                  .06 * Math.sin(time * f.sp * 5.3 + f.ph * 4.7);
+      var fh = flameH * f.h * flick;
+      var fw = bw * .085 * f.w * (.65 + .55 * intensity) * (2 - flick) * .92;
+      var lean = (Math.sin(time * 1.9 + f.ph) * .10 + Math.sin(time * 3.7 + f.ph * 1.6) * .045) +
+                 (f.u - .5) * .16 * intensity;
+      for (var li = 0; li < flameLayers.length; li++){
+        var L = flameLayers[li];
+        var lw = fw * L.w, lh = fh * L.h;
+        fireCtx.save();
+        fireCtx.translate(fx, baseY);
+        fireCtx.rotate(lean * (li === 2 ? .6 : 1));
+        fireCtx.globalAlpha = Math.min(1, L.a * intensity * fireFlick);
+        fireCtx.drawImage(flameSprites[L.spr], -lw, -lh, lw * 2, lh);
+        fireCtx.restore();
+      }
+    }
+    fireCtx.globalAlpha = 1;
+    /* burning rim: the book's own edges glow where the fire has
+       reached — along the bottom first, climbing both sides */
+    var rimH = bh * (.12 + .62 * c) * intensity;
+    if (rimH > 2){
+      fireCtx.lineCap = "round";
+      [[bx + 3, 1], [bx + bw - 3, -1]].forEach(function(edge){
+        for (var segI = 0; segI < 14; segI++){
+          var t0 = segI / 14, t1 = (segI + 1) / 14;
+          var segA = intensity * (1 - t0) * (.55 + .45 * Math.sin(time * 9 + segI * 2.3 + edge[1]));
+          if (segA <= .02) continue;
+          fireCtx.strokeStyle = "rgba(255," + Math.round(120 + 90 * (1 - t0)) + ",36," + (segA * .8).toFixed(3) + ")";
+          fireCtx.lineWidth = 3.2 * (1 - t0 * .7);
+          fireCtx.beginPath();
+          fireCtx.moveTo(edge[0] + Math.sin(time * 7 + segI * 3.1) * 1.6, bottom - rimH * t0);
+          fireCtx.lineTo(edge[0] + Math.sin(time * 7 + (segI + 1) * 3.1) * 1.6, bottom - rimH * t1);
+          fireCtx.stroke();
+        }
+      });
+      var rimGrad = fireCtx.createLinearGradient(bx, 0, bx + bw, 0);
+      rimGrad.addColorStop(0, "rgba(255,110,26,0)");
+      rimGrad.addColorStop(.5, "rgba(255,196,96," + (.85 * intensity * fireFlick).toFixed(3) + ")");
+      rimGrad.addColorStop(1, "rgba(255,110,26,0)");
+      fireCtx.strokeStyle = rimGrad; fireCtx.lineWidth = 3.4;
+      fireCtx.beginPath(); fireCtx.moveTo(bx + 4, bottom - 1); fireCtx.lineTo(bx + bw - 4, bottom - 1); fireCtx.stroke();
+    }
+    /* glowing ember bed where the book meets the table — a soft
+       ellipse of heat, no hard rectangle edge */
+    fireCtx.save();
+    fireCtx.translate(bx + bw / 2, bottom + 2);
+    fireCtx.scale(1, .16);
+    var bed = fireCtx.createRadialGradient(0, 0, 0, 0, 0, bw * .62);
+    bed.addColorStop(0, "rgba(255,166,56," + (.34 * intensity * fireFlick).toFixed(3) + ")");
+    bed.addColorStop(.6, "rgba(255,104,18," + (.20 * intensity).toFixed(3) + ")");
+    bed.addColorStop(1, "rgba(255,104,18,0)");
+    fireCtx.fillStyle = bed;
+    fireCtx.beginPath(); fireCtx.arc(0, 0, bw * .62, 0, Math.PI * 2); fireCtx.fill();
+    fireCtx.restore();
+    /* sparks thrown up through the flames */
+    for (i = 0; i < sparkSeeds.length; i += (narrow ? 2 : 1)){
+      var sp = sparkSeeds[i];
+      life = (time * sp.sp + sp.life) % 1;
+      x = bx + sp.u * bw + sp.drift * life + Math.sin(time * 3.1 + sp.ph) * 9 * life;
+      y = bottom - 8 - life * flameH * 1.3;
+      alpha = (1 - life) * intensity * (.35 + .65 * Math.abs(Math.sin(time * 6 + sp.ph)));
+      if (alpha <= .02) continue;
+      fireCtx.globalAlpha = alpha;
+      fireCtx.fillStyle = life < .38 ? "#ffe3a1" : "#ff7a26";
+      fireCtx.strokeStyle = life < .38 ? "rgba(255,214,130,.55)" : "rgba(255,110,32,.45)";
+      fireCtx.lineWidth = Math.max(.7, sp.size * .55);
+      fireCtx.beginPath();
+      fireCtx.moveTo(x - sp.drift * .012, y + flameH * .028);
+      fireCtx.lineTo(x, y);
+      fireCtx.stroke();
+      fireCtx.beginPath();
+      fireCtx.arc(x, y, sp.size * 1.25 * (1 - life * .45), 0, Math.PI * 2);
+      fireCtx.fill();
+    }
+    fireCtx.globalAlpha = 1;
+    fireCtx.globalCompositeOperation = "source-over";
+    /* ash: lifted a little by the heat, then falling and drifting
+       away grey — a pure function of burn progress */
+    for (i = 0; i < ash.length; i += (narrow ? 5 : 3)){
+      var pt = ash[i];
+      if (c <= pt.t) continue;
+      var lp = Math.min(1, (c - pt.t) / Math.max(.05, 1 - pt.t));
+      var e = 1 - Math.pow(1 - lp, 2);
+      x = fireOX + pt.hx + pt.vx * e + Math.sin(lp * 5 + pt.ph2) * pt.sway * lp;
+      y = fireOY + pt.hy - pt.rise * Math.sin(Math.PI * Math.min(1, lp * 1.12)) * .55 +
+          pt.fall * lp * lp;
+      alpha = smooth01(lp / .08) * (1 - smooth01((lp - .72) / .28));
+      if (alpha <= .01) continue;
+      fireCtx.globalAlpha = alpha * .38;
+      fireCtx.fillStyle = (pt.ember && lp < .22) ? "#ff9a3c" : pt.col;
+      fireCtx.beginPath();
+      fireCtx.arc(x, y, pt.size * (1 + lp * .45), 0, Math.PI * 2);
+      fireCtx.fill();
+    }
+    /* fine ash raining back down in front, once the book is mostly gone */
+    var rainA = smooth01((c - .34) / .3) * .5;
+    if (rainA > .01){
+      for (i = 0; i < sparkSeeds.length; i += (narrow ? 3 : 2)){
+        var rp = sparkSeeds[i];
+        life = (time * rp.sp * .42 + rp.life * 1.7) % 1;
+        x = bx + (rp.u * 1.3 - .15) * bw + Math.sin(time * 1.3 + rp.ph) * 16;
+        y = by - bh * .25 + life * bh * 1.45;
+        fireCtx.globalAlpha = rainA * (1 - life) * .8;
+        fireCtx.fillStyle = "#9a8f82";
+        fireCtx.beginPath();
+        fireCtx.arc(x, y, rp.size * .8, 0, Math.PI * 2);
+        fireCtx.fill();
+      }
+    }
+    fireCtx.globalAlpha = 1;
+    fireCtx.restore();
+  }
+  function bookStartOffset(){
+    return worksEl ? Math.max(0, worksEl.offsetHeight - window.innerHeight) : 0;
+  }
+  function updateTrack(){
+    if (!trackEl || !worksEl) return;
+    scrollLen = narrow ? 2400 : 2800;
+    burnLen = narrow ? 1200 : 1500;
+    trackEl.style.height = (worksEl.offsetHeight + scrollLen + burnLen) + "px";
+    worksEl.style.top = worksEl.offsetHeight > window.innerHeight
+      ? (window.innerHeight - worksEl.offsetHeight) + "px" : "0px";
+  }
+  function computeBookTarget(){
+    if (!trackEl) return;
+    var rect = trackEl.getBoundingClientRect();
+    var scrolled = -rect.top - bookStartOffset();
+    bookTarget = Math.max(0, Math.min(1, scrolled / scrollLen));
+    burnTarget = Math.max(0, Math.min(1, (scrolled - scrollLen) / burnLen));
+  }
+  function scrollToStop(st){
+    st = Math.max(0, Math.min(maxStop(), st));
+    if (trackEl){
+      var docTop = trackEl.getBoundingClientRect().top + window.scrollY;
+      var y = docTop + bookStartOffset() + scrollLen * (st / maxStop());
+      if (lenis) lenis.scrollTo(y, { duration:1.15 });
+      else window.scrollTo({ top:y, behavior:"smooth" });
+    } else {
+      applyProgress(maxStop() ? st / maxStop() : 0);
+    }
+  }
+  if (prevBtn) prevBtn.addEventListener("click", function(){ scrollToStop(stop - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function(){ scrollToStop(stop + 1); });
+  stage.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight"){ scrollToStop(stop + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft"){ scrollToStop(stop - 1); e.preventDefault(); }
+  });
+  /* sticky pin + scrubbed page turns, pure vanilla: the book turns on
+     scroll even if every CDN script fails to load */
+  function setupPin(){
+    worksEl = document.querySelector(".works");
+    if (!worksEl){ applyProgress(0); return; }
+    trackEl = document.createElement("div");
+    trackEl.className = "book-track";
+    worksEl.parentNode.insertBefore(trackEl, worksEl);
+    trackEl.appendChild(worksEl);
+    worksEl.classList.add("book-pinned");
+    updateTrack();
+    buildAsh();
+    computeBookTarget();
+    bookProg = bookTarget;
+    burnProg = burnTarget;
+    applyProgress(bookProg);
+    applyBookBurn(burnProg);
+    window.addEventListener("scroll", computeBookTarget, { passive:true });
+    var burnWasActive = false, fireWasActive = false, bookLast = performance.now();
+    (function bookLoop(now){
+      requestAnimationFrame(bookLoop);
+      var bdt = Math.min(50, now - bookLast); bookLast = now;
+      var rect = trackEl.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
+      computeBookTarget();
+      var diff = bookTarget - bookProg;
+      if (Math.abs(diff) > .0003){
+        bookProg += diff * (1 - Math.exp(-bdt * .009));
+        if (Math.abs(bookTarget - bookProg) < .0004) bookProg = bookTarget;
+        applyProgress(bookProg);
+        applyBookBurn(burnProg); /* gate opens as the closing page lands */
+      }
+      var flipping = flip.some(function(f){ return f > .02 && f < .98; });
+      if (flipping || burnWasActive) drawBurn(performance.now());
+      burnWasActive = flipping;
+      var firing = burnProg * burnGate() > .004;
+      if (firing || fireWasActive) drawBookFire(performance.now());
+      fireWasActive = firing;
+      var cdiff = burnTarget - burnProg;
+      if (Math.abs(cdiff) > .0003){
+        burnProg += cdiff * (1 - Math.exp(-bdt * .008));
+        if (Math.abs(burnTarget - burnProg) < .0006) burnProg = burnTarget;
+        applyBookBurn(burnProg);
+      }
+    })(performance.now());
+  }
+
+  /* ---------- load photos, draw textures, start ---------- */
+  var photos = {};
+  var pending = PAGES.filter(function(pg){ return pg.img; }).length;
+  var fontsTimedOut = false;
+  function start(){
+    makeTextures().then(startWith);
+  }
+  function startWith(textures){
+    buildDom(textures);
+    document.body.classList.add("book-on");
+    layout();
+    setupPin();
+    if (hasST) ScrollTrigger.refresh();
+    var rto, lastRW = window.innerWidth;
+    window.addEventListener("resize", function(){
+      if (window.innerWidth === lastRW) return; /* URL-bar height wobble only */
+      lastRW = window.innerWidth;
+      clearTimeout(rto);
+      rto = setTimeout(function(){
+        layout();
+        updateTrack();
+        buildAsh();
+        if (hasST) ScrollTrigger.refresh();
+        computeBookTarget();
+        bookProg = bookTarget;
+        burnProg = burnTarget;
+        applyProgress(bookProg);
+        applyBookBurn(burnProg);
+      }, 180);
+    });
+    /* fonts are normally awaited before drawing; redraw once only if that wait timed out */
+    if (fontsTimedOut && document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){
+        makeTextures().then(function(tex2){
+          stripEls.forEach(function(strips, sIdx){
+            strips.forEach(function(strip){
+              strip.children[0].style.backgroundImage = "url(" + tex2[sIdx * 2] + ")";
+              strip.children[1].style.backgroundImage = "url(" + tex2[sIdx * 2 + 1] + ")";
+            });
+          });
+        });
+      });
+    }
+    window.__bookReady = 1;
+  }
+  function begin(){
+    if (!document.fonts || !document.fonts.load){ start(); return; }
+    var went = false;
+    function go(){ if (went) return; went = true; start(); }
+    Promise.all(["400 24px Manrope","600 24px Manrope","700 24px Manrope","400 24px 'JetBrains Mono'","600 24px 'JetBrains Mono'","italic 500 24px Newsreader"]
+      .map(function(f){ return document.fonts.load(f); })).then(go, go);
+    setTimeout(function(){ if (!went){ fontsTimedOut = true; go(); } }, 2200);
+  }
+  if (!pending){ begin(); return; }
+  PAGES.forEach(function(pg){
+    if (!pg.img) return;
+    var im = new Image(), retried = false, done = false;
+    function finish(){
+      if (done) return; done = true;
+      photos[pg.img] = im;
+      if (--pending === 0) begin();
+    }
+    im.onload = function(){
+      /* wait for a real decode before painting into the canvas texture,
+         so no page ever prints with its photo missing */
+      if (im.decode) im.decode().then(finish, finish);
+      else finish();
+    };
+    im.onerror = function(){
+      /* a stale cached failure must not blank a page photo: one retry
+         past the cache, then give up and print the page without it */
+      if (!retried){ retried = true; im.src = pg.img + "?retry=1"; return; }
+      finish();
+    };
+    im.src = pg.img;
+  });
+})();
+
+
+
+/* ================= butterflies (interlude) =================
+   The clean printed line stays; as you scroll on, each letter lifts,
+   dissolves and becomes a small butterfly that flutters up and away.
+   Scroll back and they return and reform the words. Every butterfly
+   is a pure function of scroll progress (plus wing-flap time), so it
+   scrubs perfectly in both directions. Muted, mature colours only. */
+(function initButterflies(){
+  var canvas = document.getElementById("butterflyCanvas");
+  var section = document.getElementById("interlude");
+  var textEl = document.getElementById("butterflyText");
+  if (!canvas || !section || !textEl || reduced) return;
+  var ctx;
+  try { ctx = canvas.getContext("2d"); if (!ctx) return; } catch (e) { return; }
+  /* split into letters, keeping the serif line and the line break */
+  var chars = [];
+  (function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(child){
+      if (child.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        child.textContent.split("").forEach(function(ch){
+          if (ch === " "){ frag.appendChild(document.createTextNode(" ")); return; }
+          var sp = document.createElement("span");
+          sp.className = "bf-char"; sp.textContent = ch;
+          frag.appendChild(sp); chars.push(sp);
+        });
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === 1 && child.tagName !== "BR"){ walk(child); }
+    });
+  })(textEl);
+  textEl.setAttribute("aria-label", "Code on the screen. Motion in the real world.");
+  chars.forEach(function(c){ c.setAttribute("aria-hidden", "true"); });
+  var palette = [
+    ["#b7c8e2", "#7d94b8"], /* dusty blue */
+    ["#c3d2b2", "#8ba37e"], /* sage */
+    ["#e2c184", "#b28c4e"], /* muted amber */
+    ["#d3b6c4", "#a37f92"], /* mauve */
+    ["#efe6d4", "#c2b096"], /* cream */
+    ["#b5cdc7", "#7f9c95"]  /* grey-teal */
+  ];
+  function seedRand(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  var rnd = seedRand(20261219);
+  var flies = chars.map(function(el, i){
+    return { el:el, i:i,
+      dir: rnd() < .5 ? -1 : 1,
+      dx: 40 + rnd() * 230, dy: 90 + rnd() * 270,
+      curl: 18 + rnd() * 46, curlF: 2.2 + rnd() * 2.6,
+      size: 13 + rnd() * 11, phase: rnd() * Math.PI * 2,
+      flap: 13 + rnd() * 7, col: palette[(rnd() * palette.length) | 0],
+      tilt: (rnd() - .5) * .9 };
+  });
+  var W = 0, H = 0;
+  function resize(){
+    var r = section.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.2 : 1.5);
+    W = Math.round(r.width); H = Math.round(r.height);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function measureChars(){
+    var sr = section.getBoundingClientRect();
+    flies.forEach(function(f){
+      var cr = f.el.getBoundingClientRect();
+      f.sx = cr.left - sr.left + cr.width / 2;
+      f.sy = cr.top - sr.top + cr.height / 2;
+    });
+  }
+  resize(); measureChars();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureChars);
+  var rto, lastBW = window.innerWidth;
+  window.addEventListener("resize", function(){
+    if (window.innerWidth === lastBW) return;
+    lastBW = window.innerWidth;
+    clearTimeout(rto); rto = setTimeout(function(){ resize(); measureChars(); }, 160);
+  });
+  function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+  function drawButterfly(x, y, size, flapA, heading, col, alpha){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(heading);
+    ctx.globalAlpha = alpha;
+    var wing = Math.abs(Math.cos(flapA)); /* wings fold shut and open */
+    var wx = size * (0.18 + 0.82 * wing);
+    [-1, 1].forEach(function(side){
+      /* upper wing */
+      ctx.fillStyle = col[0];
+      ctx.beginPath();
+      ctx.ellipse(side * wx * .62, -size * .34, wx * .68, size * .52, side * -.55, 0, Math.PI * 2);
+      ctx.fill();
+      /* lower wing, deeper tone */
+      ctx.fillStyle = col[1];
+      ctx.beginPath();
+      ctx.ellipse(side * wx * .52, size * .34, wx * .52, size * .42, side * .6, 0, Math.PI * 2);
+      ctx.fill();
+      /* one quiet eyespot */
+      ctx.fillStyle = "rgba(20,18,16,.38)";
+      ctx.beginPath();
+      ctx.arc(side * wx * .78, -size * .42, Math.max(1.1, size * .11), 0, Math.PI * 2);
+      ctx.fill();
+    });
+    /* body + antennae */
+    ctx.strokeStyle = "rgba(28,24,20,.9)"; ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(1.4, size * .14);
+    ctx.beginPath(); ctx.moveTo(0, -size * .62); ctx.lineTo(0, size * .72); ctx.stroke();
+    ctx.lineWidth = Math.max(.8, size * .06);
+    ctx.beginPath();
+    ctx.moveTo(0, -size * .6); ctx.quadraticCurveTo(-size * .34, -size * 1.02, -size * .52, -size * 1.06);
+    ctx.moveTo(0, -size * .6); ctx.quadraticCurveTo(size * .34, -size * 1.02, size * .52, -size * 1.06);
+    ctx.stroke();
+    ctx.restore();
+  }
+  var lastP = -1;
+  (function loop(now){
+    requestAnimationFrame(loop);
+    var rect = section.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (rect.bottom < -80 || rect.top > vh + 80) return;
+    /* text is fully readable first (it sits at the section centre);
+       the transformation runs only once it is well inside the
+       viewport and you keep scrolling */
+    var p = clamp01((-vh * .04 - rect.top) / (vh * .82));
+    var t = now / 1000;
+    if (Math.abs(p - lastP) < .0004 && (p <= 0 || p >= 1)) return;
+    lastP = p;
+    ctx.clearRect(0, 0, W, H);
+    var n = flies.length;
+    flies.forEach(function(f){
+      var start = (f.i / Math.max(1, n - 1)) * .52;
+      var local = clamp01((p - start) / .48);
+      var gone = clamp01(local * 3.2);
+      if (Math.abs(gone - (f._gone || 0)) > .01 || gone === 0 || gone === 1){
+        f._gone = gone;
+        f.el.style.opacity = (1 - gone).toFixed(3);
+        f.el.style.transform = "translateY(" + (-gone * 14).toFixed(1) + "px) scale(" + (1 - gone * .35).toFixed(3) + ")";
+      }
+      if (local <= 0 || local >= 1) return;
+      var sx = f.sx, sy = f.sy;
+      var e = 1 - Math.pow(1 - local, 2);
+      var flutter = Math.sin(local * Math.PI * 2 * f.curlF + f.phase) * f.curl * local;
+      var x = sx + f.dir * f.dx * e + flutter;
+      var y = sy - f.dy * e + Math.cos(local * Math.PI * 2 * f.curlF + f.phase) * f.curl * .45 * local
+              + Math.sin(t * 3.1 + f.phase) * 3;
+      var alpha = Math.sin(Math.PI * Math.min(1, local * 1.12));
+      var size = f.size * (0.45 + 0.55 * Math.min(1, local * 2.4));
+      var heading = f.dir * .5 * e + f.tilt * e + Math.sin(t * 2.3 + f.phase) * .16;
+      drawButterfly(x, y, size, t * f.flap + f.phase, heading, f.col, alpha * .96);
+    });
+  })(performance.now());
+})();
+
+
+/* ================= particle human (hero only, monochrome) ================= */
+function goStatic(){ document.body.classList.add("static"); }
+if (reduced){ goStatic(); return; }
+
+var canvas = document.getElementById("bg");
+var ctx;
+try {
+  ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no 2d context");
+} catch(err){ goStatic(); return; }
+
+var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.1 : 1.25);
+var N = 0, px, py, seed;
+var shapes = {};
+var NB = 6, buckets = [], bucketCnt = new Int32Array(NB);
+var bgGrad = null;
+
+function alloc(){
+  var sh = new Float32Array(N); sh.fill(1);
+  return { x:new Float32Array(N), y:new Float32Array(N), sh:sh };
+}
+function genStarfield(s){
+  for (var i = 0; i < N; i++){ s.x[i] = Math.random() * W; s.y[i] = Math.random() * H; }
+}
+
+/* The bust is drawn ONLY as live canvas particles sampled from the
+   luminance of assets/hero-bust-v18.webp (never displayed itself): bright
+   hair/shoulders attract dense bright particles, the dim face interior
+   stays sparse, edges loosen and disperse. */
+var bustImg = new Image();
+var bustReady = false;
+bustImg.onload = function(){ bustReady = true; samplePortrait(); };
+bustImg.src = "assets/hero-bust-v18.webp";
+
+function samplePortrait(){
+  if (!bustReady || !shapes.portrait || !bustImg.naturalWidth) return;
+  var s = shapes.portrait;
+  var iw = bustImg.naturalWidth, ih = bustImg.naturalHeight;
+  var GW = 512, GH = Math.round(GW * ih / iw);
+  var off = document.createElement("canvas");
+  off.width = GW; off.height = GH;
+  var octx = off.getContext("2d", { willReadFrequently:true });
+  if (!octx) return;
+  octx.drawImage(bustImg, 0, 0, GW, GH);
+  var data;
+  try { data = octx.getImageData(0, 0, GW, GH).data; } catch (err){ return; }
+  function lumAt(u, v){
+    var gx = Math.min(GW - 1, Math.max(0, (u * GW) | 0));
+    var gy = Math.min(GH - 1, Math.max(0, (v * GH) | 0));
+    var o = (gy * GW + gx) * 4;
+    return (data[o] * 0.2126 + data[o+1] * 0.7152 + data[o+2] * 0.0722) / 255;
+  }
+  var scale = Math.min(H * 0.90 / ih, W * 1.02 / iw);
+  var dispW = iw * scale, dispH = ih * scale;
+  var ox = (W - dispW) / 2;
+  var oy = (H - dispH) * 0.46;
+  for (var i = 0; i < N; i++){
+    var bu = 0.5, bv = 0.5, bl = -1;
+    for (var a = 0; a < 72; a++){
+      var u = Math.random(), v = Math.random();
+      var L = lumAt(u, v);
+      var p = (L - 0.085) / 0.915;
+      if (p < 0) p = 0;
+      if (Math.random() < Math.pow(p, 1.7)){ bu = u; bv = v; bl = L; break; }
+      if (L > bl){ bl = L; bu = u; bv = v; }
+    }
+    var jit = 1 + (1 - bl) * 5;
+    var x = ox + bu * dispW + (Math.random() + Math.random() - 1) * jit;
+    var y = oy + bv * dispH + (Math.random() + Math.random() - 1) * jit;
+    if (seed[i] > 0.95){
+      var ang = Math.random() * Math.PI * 2, rr = 6 + Math.random() * 26;
+      x += Math.cos(ang) * rr; y += Math.sin(ang) * rr;
+      s.sh[i] = (0.30 + 1.05 * bl) * 0.45;
+    } else {
+      s.sh[i] = 0.30 + 1.05 * bl;
+    }
+    s.x[i] = x; s.y[i] = y;
+  }
+}
+
+function buildParticles(){
+  N = Math.round(Math.min(W < 640 ? 4200 : 12000, Math.max(W < 640 ? 2600 : 5000, (W * H) / 130)));
+  if (LOW) N = Math.min(N, W < 640 ? 2000 : 6000);
+  px = new Float32Array(N); py = new Float32Array(N); seed = new Float32Array(N);
+  buckets = [];
+  for (var b = 0; b < NB; b++) buckets.push(new Int32Array(N));
+  for (var i = 0; i < N; i++){
+    px[i] = Math.random() * W; py[i] = Math.random() * H;
+    seed[i] = Math.random();
+  }
+  shapes.star = alloc(); genStarfield(shapes.star);
+  shapes.portrait = alloc();
+  shapes.portrait.x.set(shapes.star.x);
+  shapes.portrait.y.set(shapes.star.y);
+  samplePortrait();
+}
+
+function resize(){
+  var heroEl = document.getElementById("hero");
+  W = heroEl ? heroEl.clientWidth : window.innerWidth;
+  H = heroEl ? heroEl.clientHeight : window.innerHeight;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  bgGrad = ctx.createRadialGradient(W/2, H*0.40, 10, W/2, H*0.52, Math.max(W, H)*0.92);
+  bgGrad.addColorStop(0, "#141416");
+  bgGrad.addColorStop(1, "#09090b");
+  buildParticles();
+}
+var rto, lastHW = window.innerWidth;
+window.addEventListener("resize", function(){
+  if (window.innerWidth === lastHW) return;
+  lastHW = window.innerWidth;
+  clearTimeout(rto); rto = setTimeout(resize, 180);
+});
+resize();
+
+var smScroll = window.scrollY;
+var waves = [];
+window.addEventListener("pointerdown", function(e){
+  if (window.scrollY > H) return;
+  Snd.unlock();
+  waves.push({ x:e.clientX, y:e.clientY + window.scrollY, t:performance.now() / 1000 });
+  if (waves.length > 3) waves.shift();
+}, { passive:true });
+function smoothstep(x){ x = Math.max(0, Math.min(1, x)); return x*x*(3-2*x); }
+
+function frame(now){
+  var t = now / 1000;
+  smScroll += (window.scrollY - smScroll) * 0.085;
+  if (Math.abs(window.scrollY - smScroll) < 0.05) smScroll = window.scrollY;
+
+  /* hero gone — later sections are solid over the canvas; skip the pass */
+  if (smScroll > H * 1.02){ requestAnimationFrame(frame); return; }
+
+  /* morph starfield → portrait as the hero settles into view */
+  var focus = smScroll + H * 0.5;
+  var mt = smoothstep(0.55 + focus / Math.max(1, H));
+  var SA = shapes.star, SB = shapes.portrait;
+
+  ctx.fillStyle = bgGrad || "#09090b";
+  ctx.fillRect(0, 0, W, H);
+
+  var mX = mouse.x, mY = mouse.y + window.scrollY; /* hero sits at page top: canvas y = viewport y + scroll */
+  var live = waves.filter(function(w){ return t - w.t < 1.5; });
+  waves = live;
+  bucketCnt.fill(0);
+  for (var i = 0; i < N; i++){
+    var gx = SA.x[i] + (SB.x[i] - SA.x[i]) * mt;
+    var gy = SA.y[i] + (SB.y[i] - SA.y[i]) * mt;
+    gx += Math.sin(t*0.6 + seed[i]*17) * 2.2;
+    gy += Math.cos(t*0.5 + seed[i]*23) * 2.2;
+    var dx = px[i] - mX, dy = py[i] - mY;
+    var d2 = dx*dx + dy*dy;
+    if (d2 < 10000 && d2 > 0.01){
+      var d = Math.sqrt(d2), push = (1 - d/100) * 16;
+      gx += (dx/d) * push; gy += (dy/d) * push;
+    }
+    for (var wi = 0; wi < live.length; wi++){ /* tap / click shockwave */
+      var wv = live[wi], wa = t - wv.t, wr = wa * 560;
+      var wdx = px[i] - wv.x, wdy = py[i] - wv.y, wd = Math.sqrt(wdx*wdx + wdy*wdy) || 1, we = Math.abs(wd - wr);
+      if (we < 80){ var wp = (1 - we / 80); wp = wp * wp * 46 * (1 - wa / 1.5); gx += wdx / wd * wp; gy += wdy / wd * wp; }
+    }
+    px[i] += (gx - px[i]) * 0.05;
+    py[i] += (gy - py[i]) * 0.05;
+    var tw = 0.55 + 0.45 * Math.sin(t*1.6 + seed[i]*40);
+    var sh = SA.sh[i] + (SB.sh[i] - SA.sh[i]) * mt;
+    var a = sh * (0.08 + seed[i]*0.5*tw + 0.30*tw);
+    var bk = (a * NB) | 0;
+    if (bk >= NB) bk = NB - 1;
+    if (bk < 0) bk = 0;
+    buckets[bk][bucketCnt[bk]++] = i;
+  }
+  for (var b = 0; b < NB; b++){
+    var cnt = bucketCnt[b];
+    if (!cnt) continue;
+    ctx.fillStyle = "rgba(240,240,243," + (0.10 + b*0.15).toFixed(2) + ")";
+    ctx.beginPath();
+    var arr = buckets[b];
+    for (var k = 0; k < cnt; k++){
+      var j = arr[k];
+      var sz = seed[j] > 0.92 ? 2.0 : 1.35;
+      ctx.rect(px[j], py[j], sz, sz);
+    }
+    ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>
