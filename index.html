@@ -100,9 +100,6 @@
   .hero-role{overflow-wrap:break-word;font-size:clamp(1.05rem,2.1vw,2rem);font-weight:300;line-height:1.12;letter-spacing:-.015em;text-align:right;color:var(--dim);min-width:0}
   .hero-meta{position:absolute;left:0;right:0;bottom:calc(1.05rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-wrap:wrap;padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
     font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);z-index:1}
-  .snd-hint{color:#c07a35;transition:opacity .6s;animation:sndp 2.4s ease-in-out infinite}
-  .snd-hint.gone{opacity:0;animation:none;pointer-events:none}
-  @keyframes sndp{50%{opacity:.35}}
   .hero-meta .scroll-hint{display:flex;align-items:flex-end;gap:.7rem;line-height:1}
   .hero-meta .scroll-hint::after{content:"";width:1px;height:1.7rem;background:linear-gradient(var(--faint),transparent)}
 
@@ -428,7 +425,6 @@
     <div class="hero-meta">
       <span>Lucknow, India<i id="clk"></i></span>
       <span class="hm-mid">B.Tech CSE (AI) · Class of 2030</span>
-      <span class="snd-hint" id="sndHint">&#9834; tap once for sound</span>
       <span class="scroll-hint">Scroll</span>
     </div>
   </section>
@@ -855,7 +851,6 @@ var firstGesture = false;
 ["pointerdown","pointerup","mousedown","touchstart","touchend","keydown","click"].forEach(function(ev){
   window.addEventListener(ev, function(){
     Snd.unlock();
-    var sh = document.getElementById("sndHint"); if (sh) sh.classList.add("gone");
     /* the hero name decoded before audio was allowed: decode once more, now with sound */
     if (!firstGesture){ firstGesture = true; if (window.scrollY < 300) setTimeout(scrambleName, 220); }
   }, { passive:true });
